@@ -1,5 +1,5 @@
 /* Kleiner Service Worker: macht das Spiel als App installierbar und lädt Dateien schneller nach dem ersten Besuch. */
-const CACHE='pferderennen-v1';
+const CACHE='pferderennen-v2';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
