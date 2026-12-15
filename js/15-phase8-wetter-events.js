@@ -240,7 +240,7 @@ window.R3HOOK=function(o){
   var kf=Math.min(1,dt*(INTRO?8:2.6));st.cam.lerp(tgt,kf);st.look.lerp(look,kf);cam.position.copy(st.cam);cam.lookAt(st.look);
   var cl=$('gs-r3cam');if(cl){var tx2=INTRO?'Vorstellung':(lbl||(running?'Übersicht':''));if(cl.textContent!==tx2)cl.textContent=tx2;cl.style.opacity=tx2?1:0;}
 };
-window.GS_SETWX=function(w){WX3=w;};
+window.GS_SETWX=function(w){WX3=w;};window.GS_WXNOW=function(){return WX3;};
 function pickWx(){if(window.GS_WXFIX){WX3=GS_WXFIX;return;}var L=['sun','sun','sun','dusk','rain','snow','fog','night'];if(EV&&EV.id==='xmas')L.push('snow','snow');WX3=L[rnd(L.length)];}
 pickWx();
 function introHtml(){var nm=S.name||'Dein Pferd',parts=[];
