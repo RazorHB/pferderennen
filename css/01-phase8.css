@@ -1,0 +1,78 @@
+/* ===== Phase 8: Lücken aus Bastis Liste ===== */
+.gs-favstop{display:flex;gap:8px;align-items:center;font-size:.85rem;margin:6px 0}
+.gs-boxes{flex-wrap:wrap}
+.gs-boxnote{font-size:.85rem;margin:6px 0 0;opacity:.85}
+.gs-r3row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.gs-r3row .chip{padding:6px 12px;font-size:.82rem}
+.gs-r3wrap{position:relative}
+.gs-r3wx{position:absolute;right:10px;top:16px;z-index:3;padding:4px 10px;border-radius:999px;background:rgba(14,26,36,.82);color:#FFF8EC;font-size:.78rem;font-weight:700;pointer-events:none}
+.gs-r3cam{position:absolute;left:10px;top:16px;z-index:3;padding:4px 10px;border-radius:999px;background:rgba(14,26,36,.6);color:#FFF8EC;font-size:.72rem;font-weight:600;pointer-events:none;transition:opacity .4s}
+.gs-intro{position:absolute;left:0;right:0;top:150px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;animation:gsIntro 2.6s ease both}
+.gs-intro b{font-family:Fredoka,system-ui,sans-serif;font-size:1.7rem;color:#FFF8EC;text-shadow:0 3px 10px rgba(0,0,0,.7);letter-spacing:.02em}
+.gs-intro small{color:#FFE7B0;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.8);font-size:.82rem;text-align:center;padding:0 10px}
+.gs-intro .gs-ichips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;padding:0 8px}
+.gs-intro .gs-ichips i{font-style:normal;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(14,26,36,.8);color:#fff;border:1.5px solid var(--c)}
+@keyframes gsIntro{0%{opacity:0;transform:translateY(16px)}15%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+.gs-rec{position:fixed;left:50%;top:22%;z-index:70;transform:translateX(-50%);padding:14px 22px;border-radius:18px;background:linear-gradient(135deg,#FFE08A,#F5B83D 55%,#c98a1a);color:#3a2604;font-family:Fredoka,system-ui,sans-serif;font-size:1.25rem;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,.4),0 0 0 3px #fff6d8 inset;pointer-events:none;animation:gsRec 3.4s ease both;text-align:center;max-width:90vw}
+@keyframes gsRec{0%{opacity:0;transform:translate(-50%,20px) scale(.7)}12%{opacity:1;transform:translate(-50%,0) scale(1.08)}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
+/* Event */
+#gs-evbar{display:grid;gap:8px;margin:10px 0}
+.gs-evc{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:1px solid var(--line,#ddd);background:var(--card,#fff);color:inherit;text-align:left;font:inherit;width:100%}
+.gs-evc .gs-evi{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ec,#d6342c);color:#fff;font-size:1.3rem}
+.gs-evc b{display:block;font-family:Fredoka,system-ui,sans-serif;font-size:1.02rem}
+.gs-evc small{display:block;font-size:.8rem;opacity:.8}
+.gs-evc .btn{margin-left:auto;padding:8px 12px;font-size:.85rem;white-space:nowrap}
+.gs-evc .gs-pb{height:6px;border-radius:9px;background:rgba(0,0,0,.1);margin-top:5px;overflow:hidden}
+.gs-evc .gs-pb i{display:block;height:100%;background:var(--ec,#d6342c);border-radius:9px}
+.gs-evfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3;border-radius:inherit}
+.gs-evfx i{position:absolute;top:-12px;display:block;animation:gsFall linear infinite;opacity:.9}
+@keyframes gsFall{0%{transform:translate(0,-10px) rotate(0)}100%{transform:translate(var(--dx,20px),360px) rotate(var(--rt,200deg))}}
+.gs-evfx.up i{top:auto;bottom:-12px;animation-name:gsRise}
+@keyframes gsRise{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx,20px),-300px) scale(1.1);opacity:0}}
+/* Glücksrad */
+#gs-wheel{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,12,18,.66);padding:12px}
+#gs-wheel[hidden]{display:none}
+#gs-wheel .gs-wp{width:min(420px,100%);border-radius:22px;background:var(--bg,#F4EFE4);color:var(--ink,#1d2a22);padding:16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#gs-wheel h2{font-family:Fredoka,system-ui,sans-serif;margin:0 0 4px}
+#gs-wheel .gs-wbox{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:12px auto}
+#gs-wheel .gs-wsvg{width:100%;height:100%;transition:transform 4.4s cubic-bezier(.12,.62,.08,1);filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+#gs-wheel .gs-wptr{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #d6342c;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));z-index:2}
+#gs-wheel .gs-wres{min-height:1.5em;font-weight:700;margin:6px 0 10px}
+#gs-wheel .gs-wbtns{display:flex;gap:8px;justify-content:center}
+/* Stall-Deko */
+.gs-deco{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;border-radius:inherit}
+.gs-deco svg{position:absolute;overflow:visible}
+.gs-deco .gs-water{animation:gsWater 1.1s ease-in-out infinite}
+@keyframes gsWater{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(-3px);opacity:1}}
+.gs-deco .gs-ripple{animation:gsRipple 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes gsRipple{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.gs-deco .gs-twk{animation:gsTwk 1.6s ease-in-out infinite}
+@keyframes gsTwk{0%,100%{opacity:.35}50%{opacity:1}}
+.gs-deco .gs-sway{animation:gsSway 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes gsSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.gs-deco .gs-ctail{animation:gsCtail 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}
+@keyframes gsCtail{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+.gs-bird{position:absolute;top:12%;left:-40px;width:34px;z-index:3;pointer-events:none;animation:gsBird 7s linear forwards}
+.gs-bird path{animation:gsFlap .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes gsBird{0%{transform:translate(0,0)}50%{transform:translate(calc(var(--w,340px)/2),-18px)}100%{transform:translate(calc(var(--w,340px) + 80px),6px)}}
+@keyframes gsFlap{0%{transform:scaleY(1)}100%{transform:scaleY(-.6)}}
+.gs-bfly{position:absolute;width:18px;z-index:3;pointer-events:none;animation:gsBfly 9s ease-in-out infinite}
+.gs-bfly g{animation:gsBw .18s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes gsBw{0%{transform:scaleX(1)}100%{transform:scaleX(.25)}}
+@keyframes gsBfly{0%,100%{transform:translate(0,0)}25%{transform:translate(40px,-30px)}50%{transform:translate(80px,-6px)}75%{transform:translate(30px,-46px)}}
+.gs-decop{margin:10px 0;padding:10px 12px;border-radius:16px;border:1px solid var(--line,#ddd);background:var(--card,#fff)}
+.gs-decop summary{cursor:pointer;font-weight:700;font-family:Fredoka,system-ui,sans-serif;font-size:1.05rem}
+.gs-decog{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.gs-decog button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:14px;border:2px solid var(--line,#ddd);background:var(--bg,#faf6ee);color:inherit;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.gs-decog button svg{width:56px;height:44px}
+.gs-decog button.on{border-color:#F5B83D;box-shadow:0 0 0 2px #F5B83D inset}
+.gs-decog button small{font-weight:500;opacity:.8}
+.gs-spark{position:absolute;z-index:4;pointer-events:none;width:10px;height:10px;animation:gsSpk 1.6s ease-out forwards}
+@keyframes gsSpk{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx,0),-60px) scale(1.1);opacity:0}}
+/* Fotomodus-Erweiterung */
+#gs-photo .gs-pbar2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px;border-radius:14px;background:rgba(10,14,22,.55);transition:opacity .3s}
+#gs-photo.gs-clean .gs-pbar2{opacity:0}
+#gs-photo .gs-pbar2 .chip.sel{background:#F5B83D;color:#2a1e05}
+#gs-photo .gs-ph{transition:transform .3s,filter .3s}
+#gs-photo .gs-pwx{position:fixed;inset:0;pointer-events:none;z-index:-1}
+@media (prefers-reduced-motion:reduce){.gs-evfx,.gs-bird,.gs-bfly,.gs-spark{display:none}.gs-intro,.gs-rec{animation-duration:.01s}}

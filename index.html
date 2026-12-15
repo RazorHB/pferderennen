@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+<head><meta name="theme-color" content="#2f5a3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pferderennen">
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pferderennen</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/00-basis.css">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Pferderennen</h1>
+    <p class="sub">Tippe auf ein Pferd, setze Münzen und sieh zu. Das Aussehen ändert nichts, alle gewinnen gleich oft.</p>
+  </div>
+  <div style="display:grid;gap:8px;justify-items:end"><div class="bal" id="bal"></div><button class="chip" id="mute" type="button" style="padding:6px 14px;font-size:.85rem">Ton an</button><button class="chip" id="admin" type="button" style="padding:6px 14px;font-size:.85rem">Admin</button></div>
+</header>
+<p class="info" id="info"></p>
+<div class="track" id="track" role="group" aria-label="Rennbahn mit acht Pferden"></div>
+<div class="controls">
+  <span id="stakes" style="display:contents"></span>
+  <button class="btn start" id="go" type="button">Rennen starten</button>
+</div>
+<p class="res" id="res" aria-live="polite"></p>
+<div class="hist" id="hist"></div>
+<button class="btn alt free" id="free" type="button"></button>
+<button class="btn alt free" id="test" type="button" style="margin-left:8px">Testmünzen, plus 500</button>
+<button class="btn alt free" id="all" type="button" style="margin-left:8px">Alle Items freischalten</button>
+<section class="stall">
+  <h2>Lootbox und Stall</h2>
+  <p class="sub">Öffne eine Box und rüste dein Pferd aus. Alles ist nur Optik und ändert nichts an den Gewinnchancen.</p>
+  <p class="rates">Chancen pro Box, grau 49,5, grün 28, blau 14, lila 6, gold 2 und mythisch 0,5 Prozent. Gold bringt Esel oder Einhorn, Mythisch bringt ein seltenes Tier, zum Beispiel Giraffe, Nilpferd oder Pinguin. Dazu gibt es Brillen, Schals, Stallhintergründe und Rennbahnen.</p>
+  <button class="btn" id="box" type="button"></button>
+  <div class="reveal" id="reveal" aria-live="polite"></div>
+  <div class="namebox"><label for="pname">Name deines Pferdes</label><input id="pname" type="text" maxlength="12" autocomplete="off" placeholder="zum Beispiel Blitz"></div>
+  <div class="pv" id="pv"></div>
+  <div class="cats" id="cats"></div>
+  <div class="inv" id="inv"></div>
+</section>
+</main>
+<div class="ov" id="adm" hidden>
+  <div class="ovin admbox">
+    <h2>Admin</h2>
+    <div id="admlogin">
+      <label for="admpw">Passwort</label>
+      <input id="admpw" type="password" inputmode="numeric" autocomplete="off">
+      <button class="btn" id="admgo" type="button">Anmelden</button>
+      <p class="sub" id="admerr" aria-live="polite"></p>
+    </div>
+    <div id="admtools" class="admg" hidden>
+      <button class="btn alt" data-a="coins" type="button">Testmünzen, plus 500</button>
+      <label for="admcoins">Münzen genau setzen auf</label>
+      <input id="admcoins" type="number" min="0" inputmode="numeric">
+      <button class="btn alt" data-a="set" type="button">Münzen setzen</button>
+      <button class="btn alt" data-a="all" type="button">Alle Items freischalten</button>
+      <button class="btn alt" data-a="items" type="button">Alle Items zurücksetzen</button>
+      <button class="btn alt" data-a="bal" type="button">Münzen auf 100 zurücksetzen</button>
+      <button class="btn alt" data-a="claim" type="button">Gratismünzen wieder erlauben</button>
+      <button class="btn alt" data-a="field" type="button">Neues Feld würfeln</button>
+      <button class="btn alt" data-a="full" type="button">Alles zurücksetzen</button>
+      <button class="btn alt" data-a="out" type="button">Admin beenden</button>
+    </div>
+    <button class="btn" id="admclose" type="button">Schließen</button>
+  </div>
+</div>
+<div class="ov" id="ov" hidden>
+  <div class="ovin">
+    <h2 id="ovt">Lootbox wird geöffnet</h2>
+    <div class="case" id="case"><div class="ptr"></div><div class="strip" id="strip"></div></div>
+    <div class="got" id="got"></div>
+    <button class="btn" id="ovx" type="button" hidden>Weiter</button>
+  </div>
+</div>
+<script src="js/00-spiel-kern.js"></script>
+<script src="js/01-design-goldene-stunde.js"></script>
+<script src="js/02-menue-shopfilter.js"></script>
+<script src="js/03-boxen.js"></script>
+<script src="js/04-maehne-stall.js"></script>
+<script src="js/05-wetter-zeitlupe.js"></script>
+<script src="js/06-feuerwerk.js"></script>
+<script src="js/07-farbkonzept.js"></script>
+<script src="js/08-kosmetik-a.js"></script>
+<script src="js/09-kosmetik-b.js"></script>
+<script src="js/10-kachel-zoom.js"></script>
+<script src="js/11-begleiter.js"></script>
+<script src="js/12-staelle-bahnen.js"></script>
+<script src="js/13-systeme-aufgaben.js"></script>
+<script src="js/14-aufraeumen-3d-shop.js"></script>
+<link rel="stylesheet" href="css/01-phase8.css">
+<script src="js/15-phase8-wetter-events.js"></script>
+<link rel="stylesheet" href="css/02-tagesshop.css">
+<script src="js/16-tagesshop.js"></script>
+<script src="js/17-rassen-frosch-3d.js"></script>
+<script src="js/18-sicherheitsnetz.js"></script><script src="js/19-3d-ersatz.js"></script><script src="js/20-spielstand-uebertragen.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>
