@@ -1,0 +1,66 @@
+/* ===== Goldene Stunde für alles (Konzept-Canvas „Pferdespiel Redesign“) =====
+   Nur Optik. Farben: Glas #0F1A22/#182733, Gold #F5B83D, Creme #FFF8EC, Wiese #6CC24A.
+   Schrift: Fredoka für Titel, Buttons, Zahlen; Inter für Text. */
+html:root:root:root:root:root{--bg:#0F1A22;--card:rgba(14,26,36,.84);--ink:#FFF8EC;--muted:#C9D3DA;--line:rgba(255,255,255,.14);--accent:#F5B83D;--onaccent:#3A2408;--gold:#F5B83D;--gold-edge:#A86A14;--glass:rgba(14,26,36,.84);--glass2:#182733;color-scheme:dark}
+html.gs-tA,html.gs-tB{--bg:#0F1A22}
+body{font-family:Inter,system-ui,sans-serif;color:#FFF8EC}
+h1,h2,h3,.vt,.btn,.chip,#bnav button,.bal,.hn b,#hname,.gs-evc b,.gs-dshop h3{font-family:Fredoka,system-ui,sans-serif}
+
+/* Glasflächen */
+header,.view:not(#vMenu),.hn,.gs-toast,.gs-evc,.gs-dshop,.gs-decop,.gs-auto,.gs-row,#gs-hub .gs-pn,#gs-wheel .gs-wp,.gs-setpop,#ov .ovin,#adm .ovin,.gs-breed{background:rgba(14,26,36,.84)!important;border:1px solid rgba(255,255,255,.12)!important;color:#FFF8EC!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.view:not(#vMenu) .gs-evc,.view:not(#vMenu) .gs-row,.view:not(#vMenu) .gs-decop,.view:not(#vMenu) .gs-auto,.view:not(#vMenu) .gs-dshop,.gs-breed{background:#182733!important}
+header{box-shadow:0 10px 30px rgba(8,14,20,.35)!important}
+small,.sub,.gs-dsub,.gs-boxnote,.gs-am,.labmsg,.gs-evc small{color:#C9D3DA!important}
+
+/* Buttons: Gold mit 3D-Kante, hebt sich beim Tippen */
+.btn:not(.alt){border:2px solid #FFE6A3!important;background:linear-gradient(180deg,#FFD36B,#F5B83D 55%,#E09A22)!important;box-shadow:0 6px 0 #A86A14!important;color:#3A2408!important;border-radius:18px!important;font-weight:700}
+.btn.alt,.chip{border:1px solid rgba(255,255,255,.2)!important;background:#213443!important;box-shadow:0 5px 0 #0A1218!important;color:#FFF8EC!important;border-radius:16px}
+.chip.sel,.chip[aria-pressed="true"],.gs-boxes button.on{background:linear-gradient(180deg,#FFD36B,#F5B83D 55%,#E09A22)!important;color:#3A2408!important;border-color:#FFE6A3!important;box-shadow:0 5px 0 #A86A14!important}
+.btn,.chip{transition:transform .18s ease,filter .18s ease}
+.btn:hover:not(:disabled),.chip:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.06)}
+.btn:active:not(:disabled),.chip:active:not(:disabled){transform:translateY(3px)}
+.btn:disabled{filter:grayscale(.5) brightness(.85)}
+#toRace,.btn.big{animation:gsPulseBtn 2.4s ease-in-out infinite}
+@keyframes gsPulseBtn{0%,100%{box-shadow:0 6px 0 #A86A14,0 0 0 0 rgba(245,184,61,.7)}50%{box-shadow:0 6px 0 #A86A14,0 0 0 14px rgba(245,184,61,0)}}
+input,select{background:#0F1A22!important;color:#FFF8EC!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:12px}
+
+/* Münz-Anzeige als Glas-Pille */
+.bal{background:rgba(14,26,36,.82)!important;color:#FFF8EC!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important}
+
+/* Untere Leiste wie im Konzept */
+#bnav{background:rgba(14,26,36,.94)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 10px 30px rgba(0,0,0,.4)!important}
+#bnav button{color:#FFF8EC!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#bnav button .gs-ic,#bnav button svg{width:22px;height:22px;fill:none!important;stroke:#F5B83D!important;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:none!important;border-radius:0!important;box-shadow:none!important}
+#bnav button.on{background:rgba(245,184,61,.16)!important;color:#FFD36B!important;box-shadow:inset 0 0 0 1.5px rgba(245,184,61,.6)}
+#bnav button.on svg{stroke:#FFD36B!important}
+
+/* Seltenheiten: Rahmen in der Seltenheitsfarbe, Unglaublich pulsiert, Mythisch mit Regenbogenschimmer */
+.tile{background:#182733!important;border:2px solid var(--c)!important;border-bottom-width:5px!important;border-radius:16px!important;color:#FFF8EC}
+.tile.gs-r4,.gs-doff.r4{animation:gsGlow 2.2s ease-in-out infinite}
+@keyframes gsGlow{0%,100%{box-shadow:0 0 8px rgba(255,159,28,.35)}50%{box-shadow:0 0 22px rgba(255,159,28,.9)}}
+.tile.gs-r5{border-color:transparent!important;background:linear-gradient(#182733,#182733) padding-box,linear-gradient(90deg,#FF7AB0,#FFB547,#F5D90A,#5BD08F,#4FA8FF,#B58CFF,#FF7AB0) border-box!important;background-size:100% 100%,200% 100%!important;animation:gsShim 3s linear infinite}
+@keyframes gsShim{0%{background-position:0 0,0% 50%}100%{background-position:0 0,200% 50%}}
+
+/* Tiere, Pferde, Begleiter, Deko: einheitliche warme Abendlicht-Färbung und weiche Kontur */
+.pv svg,#hero svg,.horse svg,.tile svg,.gs-pet,.gs-heropet,.gs-runpet,.gs-pettile,.gs-deco svg,#gs-photo .gs-ph svg,.got svg,.strip svg{filter:saturate(1.06) sepia(.14) brightness(1.02) drop-shadow(0 2px 0 rgba(58,36,8,.35))}
+.hvc,#racecv,.tile canvas,#chestcv{filter:saturate(1.05) sepia(.08)}
+
+/* Stall und Szenen im warmen Licht */
+.pvw{background:radial-gradient(120% 80% at 50% 0%,#FFE2AC 0%,#F6BE73 30%,#7a4a22 70%,#2a1a10 100%)!important;border:1px solid rgba(255,214,140,.35)!important;box-shadow:inset 0 -30px 60px rgba(42,26,16,.6),0 10px 30px rgba(0,0,0,.35)!important}
+.gs-lamp{filter:drop-shadow(0 0 12px rgba(255,200,110,.9))}
+
+/* Truhe und Boxen */
+#vBox .chest{background:radial-gradient(60% 55% at 50% 55%,rgba(255,211,107,.45),rgba(245,184,61,.08) 60%,transparent 75%)!important;border-radius:22px}
+.gs-boxes button{background:#182733!important;border:2px solid rgba(255,255,255,.14)!important;color:#FFF8EC!important;border-radius:16px!important;box-shadow:0 5px 0 #0A1218!important}
+.gs-boxes button.on{border-color:#FFE6A3!important}
+.gs-boxes button.on small,.gs-boxes button.on span{color:#3A2408!important}
+#ov{background:radial-gradient(80% 60% at 50% 40%,rgba(255,190,100,.25),rgba(8,12,18,.85) 70%)!important}
+#ov .case{background:#0F1A22!important;border:2px solid rgba(245,184,61,.5)!important;border-radius:18px!important}
+#ov .ptr{background:#F5B83D!important;box-shadow:0 0 12px #F5B83D}
+
+/* Fortschrittsbalken */
+.bar,.gs-pb{background:rgba(255,255,255,.1)!important}
+.bar i,.gs-pb i{background:linear-gradient(90deg,#FFD36B,#F5B83D)!important}
+
+/* Kopfzeile: Hinweise im Event-Stil */
+.gs-evi{box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}

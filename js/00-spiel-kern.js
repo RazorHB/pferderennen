@@ -644,7 +644,7 @@ var CO=[['Brauner','#8a5a36','#5e3a1f','#b27a4c','#2b1b10',''],['Dunkelbrauner',
 SL.breed={l:'Rasse',i:BR.map(function(b){return b[0];})};
 SL.coat={l:'Fell',i:CO.map(function(c){return c[0];})};
 CATS.splice(0,0,'breed','coat');CL.breed='Rassen';CL.coat='Fellfarben';
-function info(k){var a=k.split(':'),s=a[0],i=+a[1];if(s==='tier')return{slot:'tier',label:'Tier',name:T[i].n,r:T[i].m?5:4,i:i};return{slot:s,label:SL[s].l,name:SL[s].i[i],r:Math.min(4,Math.floor(i*5/SL[s].i.length)),i:i};}
+function info(k){var a=String(k).split(':'),s=a[0],i=+a[1];/* Schutz beim Laden: Gegenstände aus späteren Ebenen sind hier noch unbekannt */if((s==='tier'&&!T[i])||(s!=='tier'&&(!SL[s]||SL[s].i[i]==null)))return{slot:s,label:(SL[s]&&SL[s].l)||s,name:'…',r:0,i:s==='tier'?-1:i,stub:1};if(s==='tier')return{slot:'tier',label:'Tier',name:T[i].n,r:T[i].m?5:4,i:i};return{slot:s,label:SL[s].l,name:SL[s].i[i],r:Math.min(4,Math.floor(i*5/SL[s].i.length)),i:i};}
 var _rollB=roll;
 roll=function(){
   var k=_rollB();if(k.indexOf('tier:')===0)return k;
@@ -1171,8 +1171,8 @@ function race3d(){
   var wood=M(0x8a6a44);[-7.8,7.8].forEach(function(z){sc.add(bx(wood,120,.08,.06,50,.5,z),bx(wood,120,.08,.06,50,.95,z));for(i=0;i<30;i++)sc.add(bx(wood,.14,1.1,.14,-8+i*4,.55,z));});
   var post=M(0xf4f4f0);sc.add(bx(post,.5,6,.5,L,3,-7),bx(post,.5,6,.5,L,3,7),bx(M(0xc9a24a,.5),.6,1.4,15.2,L,5.8,0));
   var crowd=tex(function(g){g.fillStyle='#3a3f46';g.fillRect(0,0,128,128);for(var k=0;k<160;k++){g.fillStyle=['#e84e9b','#f5d90a','#2f6fd1','#f0eaff','#d6342c','#2e9a4d'][k%6];g.beginPath();g.arc(Math.random()*128,Math.random()*128,3,0,6.3);g.fill();}},24,2);
-  for(i=0;i<3;i++){sc.add(bx(M(0x6b6f76),100,1.2,2.2,L/2,.6+i*1.2,-11-i*2.2));var cp=new T3.Mesh(new T3.PlaneGeometry(100,1.2),new T3.MeshBasicMaterial({map:crowd}));cp.position.set(L/2,1.75+i*1.2,-9.88-i*2.2);sc.add(cp);}
-  sc.add(bx(M(0xa83a2c),100,.3,8,L/2,5.4,-14.5));
+  for(i=0;i<3;i++){sc.add(bx(M(0x7a5a3c),100,1.2,2.2,L/2,.6+i*1.2,-11-i*2.2));var cp=new T3.Mesh(new T3.PlaneGeometry(100,1.2),new T3.MeshBasicMaterial({map:crowd}));cp.position.set(L/2,1.75+i*1.2,-9.88-i*2.2);sc.add(cp);}
+  sc.add(bx(M(0xC98A2E),100,.3,8,L/2,5.4,-14.5));
   var lf=M(0x3f8a3a);for(i=0;i<14;i++){var tg=new T3.Group(),sp2=new T3.Mesh(new T3.SphereGeometry(1,12,9),lf);sp2.scale.set(1.6,1.4,1.6);sp2.position.y=3.4;var tk=new T3.Mesh(new T3.CylinderGeometry(.25,.36,2.4,8),M(0x6b4a2a));tk.position.y=1.2;tg.add(tk,sp2);tg.position.set(-10+i*8,0,-20-Math.random()*5);var s3=.9+Math.random()*.7;tg.scale.set(s3,s3,s3);sc.add(tg);}
   var hl=new T3.Mesh(new T3.SphereGeometry(1,16,10),M(0x6aa65a,1));hl.scale.set(60,10,14);hl.position.set(30,-2,-60);sc.add(hl);
   var label=function(name,color,own){var c=document.createElement('canvas');c.width=256;c.height=64;var g=c.getContext('2d');g.fillStyle=own?'rgba(201,162,74,.95)':'rgba(35,38,42,.82)';g.fillRect(0,6,256,52);g.fillStyle=color;g.beginPath();g.arc(30,32,14,0,6.3);g.fill();g.fillStyle=own?'#23262a':'#fff';g.font='bold 26px sans-serif';g.textBaseline='middle';g.fillText(String(name).slice(0,12),54,33);var sp=new T3.Sprite(new T3.SpriteMaterial({map:new T3.CanvasTexture(c),transparent:true,depthTest:false}));sp.scale.set(3.2,.8,1);sp.position.y=3.2;return sp;};
@@ -1184,7 +1184,9 @@ function race3d(){
     for(var k=0;k<H.length;k++){var own=k===0,nm0=own?(S.name||'Dein Pferd'):H[k].n;
       var h=mk3(T3,own?S.eq:H[k].eq,H[k].c,nm0,own);var lb=label(nm0,H[k].c,own);lb.position.y=h.labY||3.2;h.root.add(lb);
       var zz=((+$('lane'+k).style.order||0)-3.5)*1.55;h.root.position.z=zz;sc.add(h.root);hs.push(h);
-      if(own&&S.eq.track){tkm=new T3.Mesh(new T3.PlaneGeometry(100,1.5),new T3.MeshBasicMaterial({map:trackTex(T3,info(S.eq.track).i)}));tkm.rotation.x=-Math.PI/2;tkm.position.set(L/2,.025,zz);sc.add(tkm);}}
+      /* Gewählte Bahn gilt gegen Bots für alle Spuren, im Mehrspieler die Standardbahn */
+      var tAll=window.GS_TRACKALL?GS_TRACKALL():(S.eq.track?info(S.eq.track).i:-1);
+      if(k===H.length-1&&tAll>=0){tkm=new T3.Mesh(new T3.PlaneGeometry(100,H.length*1.55),new T3.MeshBasicMaterial({map:trackTex(T3,tAll)}));tkm.rotation.x=-Math.PI/2;tkm.position.set(L/2,.025,0);sc.add(tkm);}}
   }
   var az=0;
   function frame(){
