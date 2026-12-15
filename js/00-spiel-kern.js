@@ -312,7 +312,7 @@ function svg2(eq,sc){
     function(x,y){return DM(x,y,5,7,'#b9c2cc')+Rc(x-3,y-3,6.5,1.2,'#3a4048')+P('M'+x+' '+(y-7)+'Q'+(x-4)+' '+(y-11.5)+' '+(x-7)+' '+(y-8.5)+'Q'+(x-3)+' '+(y-9)+' '+(x-1)+' '+(y-6)+'Z','#d6342c');}
   ];
   var o='<svg viewBox="-26 -12 94 58" role="img" aria-label="Tier">';
-  if(eq.trail)o+=TR[info(eq.trail).i]();
+  if(eq.trail&&typeof TR[info(eq.trail).i]==="function")o+=TR[info(eq.trail).i]();
   [21,40,26,45].forEach(function(x,j){
     o+=A('rect',{class:'l '+(j<2?'a':'b'),x:x,y:25+dy,width:3.6,height:16-dy,rx:1.6,fill:body,opacity:j<2?.8:1,stroke:'#000','stroke-opacity':.35,'stroke-width':.8});
     if(eq.hoof){var hi=info(eq.hoof).i;o+=Rc(x-.5,38,4.6,3.6,HC[hi],1);if(hi>7)o+=C(x+1.8,39.8,.9,'#fff');}
