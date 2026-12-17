@@ -216,10 +216,18 @@ window.GS_PETSTYLE=function(inner){var u='ps'+(PSN++);
     '<g stroke="#000" stroke-opacity=".28" stroke-width=".6" stroke-linejoin="round">'+inner+'</g>'+
     '<g mask="url(#'+u+'m)" pointer-events="none"><rect x="-10" y="-14" width="66" height="54" fill="url(#'+u+'v)"/><rect x="-10" y="-14" width="66" height="54" fill="url(#'+u+'r)"/></g>';};
 
+/* Größen passend zueinander (Pferd = 1), Bezugspunkt am Boden. Kleine Tiere nicht unter 0,5, damit man sie noch erkennt. */
+var SZ={'Esel':.8,'Einhorn':1,'Giraffe':1,'Taube':.55,'Schwein':.8,'Kuh':1,'Schildkröte':.65,'Schaf':.8,'Nilpferd':1.1,'Turbo-Igel':.7,'Pinguin':.65,'Drache':1.05,
+  'Fuchs':.6,'Golden Retriever':.85,'Katze':.6,'Eule':.55,'Papagei':.6,'Panda':.9,'Alpaka':.8,'Otter':.8,'Peter der Frosch':.55};
+window.GS_ANISZ=SZ;
+function sz(svg,k){if(k===1)return svg;var a=svg.indexOf('>')+1,b=svg.lastIndexOf('</svg>');if(a<1||b<a)return svg;
+  return svg.slice(0,a)+'<g class="gs-sz" style="--k:'+k+'">'+svg.slice(a,b)+'</g>'+svg.slice(b);}
+/* Nur im Rennen verkleinern, in Shop, Inventar und Stall bleiben die Tiere groß. */
+(function(){var st=document.createElement('style');st.textContent='#track .gs-sz{transform:translate(32px,42px) scale(var(--k)) translate(-32px,-42px)}';document.head.appendChild(st);})();
 window.GS_ANI=AN;
 var _s2=svg2;svg2=function(eq,sc){
   try{if(eq&&eq.tier&&!window.GS_ANI_OFF){var n=T[info(eq.tier).i];
-    if(n&&AN[n.n]){var r=AN[n.n]();if(r.raw)return r.raw;return wrap(r.s,eq,r.hat);}
+    if(n&&AN[n.n]){var r=AN[n.n]();return sz(r.raw||wrap(r.s,eq,r.hat),SZ[n.n]||1);}
     if(n&&SHADE.indexOf(n.n)>=0)return shade(_s2.apply(this,arguments));}}catch(e){}
   return _s2.apply(this,arguments);
 };

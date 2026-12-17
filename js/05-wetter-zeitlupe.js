@@ -14,7 +14,7 @@
     window.requestAnimationFrame=function(cb){return raf(function(t){
       if(t!==frameT){frameT=t;if(lastReal===null){lastReal=t;vt=t;}
         var isRun=typeof running!=='undefined'&&running;
-        if(isRun&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var L=lead();speed=(L&&L.top>.8&&L.gap<.045)?.3:1;}else speed=1;
+        if(isRun&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var L=lead();speed=1;/* Zeitlupe entfernt (Basti-Wunsch 17.12.) */}else speed=1;
         setSlow(speed<1);vt+=(t-lastReal)*speed;lastReal=t;}
       cb(vt);
     });};
