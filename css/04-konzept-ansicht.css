@@ -215,19 +215,10 @@ body.gs-k #vBox .gs-evc{background:rgba(20,30,44,.92)!important;border-color:var
 .gs-ktime{font-family:Fredoka,system-ui,sans-serif;font-size:.95rem}
 body.gs-k #vRace .labrow,body.gs-k #r3msg{display:none!important}
 body.gs-k:not(.gs-k3on) #vRace .gs-r3row,body.gs-k:not(.gs-k3on) #gs-r3wx{display:none!important}
-/* Zuschauer */
-body.gs-k .gs-stand{display:block!important;height:112px;margin:0;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#F2B36A 0,#F2B36A 22px,#2C3A4E 22px)}
-body.gs-k.gs-k3on .gs-stand{display:none!important}
-body.gs-k .gs-stand .roof{top:22px;height:14px;left:0;right:0;transform:none;background:#C8303A}
-body.gs-k .gs-stand .gs-flag{top:0}
-body.gs-k .gs-stand .crowd{height:22px;background-size:120px 22px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22'%3E%3Cg%3E%3Crect x='3' y='5' width='9' height='14' rx='4' fill='%234FA8FF'/%3E%3Crect x='18' y='3' width='9' height='14' rx='4' fill='%23E8455A'/%3E%3Crect x='33' y='6' width='9' height='14' rx='4' fill='%23FFD36B'/%3E%3Crect x='48' y='4' width='9' height='14' rx='4' fill='%236CC24A'/%3E%3Crect x='63' y='5' width='9' height='14' rx='4' fill='%23FFF8EC'/%3E%3Crect x='78' y='3' width='9' height='14' rx='4' fill='%23B58CFF'/%3E%3Crect x='93' y='6' width='9' height='14' rx='4' fill='%23FF9A3C'/%3E%3Crect x='108' y='4' width='9' height='14' rx='4' fill='%234FA8FF'/%3E%3C/g%3E%3C/svg%3E")!important}
-body.gs-k .gs-stand .crowd.c1{top:38px}
-body.gs-k .gs-stand .crowd.c2{top:60px;background-position:40px 0}
-body.gs-k .gs-stand .crowd.c3{top:82px;background-position:80px 0;height:18px}
-body.gs-k .gs-stand .rail{height:12px;background:linear-gradient(#FFF8EC,#FFF8EC) 0 3px/100% 4px no-repeat,repeating-linear-gradient(90deg,#FFF8EC 0 5px,transparent 5px 70px)}
+/* Tribüne entfernt */
+body.gs-k .gs-stand{display:none!important}
 /* Sandbahn */
-body.gs-k #track{position:relative;margin:0 0 10px;padding:10px 6px 8px;border-radius:0 0 16px 16px;overflow:hidden;border:0!important;box-shadow:none!important;
+body.gs-k #track{position:relative;margin:0 0 10px;padding:10px 6px 8px;border-radius:16px;overflow:hidden;border:0!important;box-shadow:none!important;
   background:radial-gradient(60px 22px at 20% 40%,rgba(255,236,200,.18),transparent),radial-gradient(80px 26px at 70% 75%,rgba(120,70,30,.18),transparent),radial-gradient(70px 24px at 45% 20%,rgba(120,70,30,.14),transparent),linear-gradient(180deg,#D9A866,#C38C4E 60%,#B07A40)!important}
 body.gs-k #track.gs-ktk{background-size:auto 100%}
 body.gs-k #track .lane{grid-template-columns:84px minmax(0,1fr);gap:4px;margin:0;background:none!important;border:0!important}
