@@ -1,4 +1,4 @@
-/* ===== Mein Stall wie Konzept 2: Scheune, „Stall gestalten“ links, „Pferd anpassen“ rechts, Ansichten unten ===== */
+/* ===== Mein Stall wie Konzept 2: Scheune, „Stall gestalten“ links, „Dein Tier anpassen“ rechts, Ansichten unten ===== */
 (function(){
 var $=function(id){return document.getElementById(id);},q=function(s,r){return (r||document).querySelector(s);},qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -57,7 +57,7 @@ function leftHtml(){
 }
 var SLOTS=[['mane','Mähne'],['tail','Schweif'],['hoof','Hufe'],['pad','Satteldecke'],['saddle','Sattel'],['trail','Laufspur']];
 function rightHtml(){
-  var h='<b class="gs-ksh">Pferd anpassen</b><label class="gs-ksname"><span>Name</span></label><div class="gs-ksf"><span>Fell</span><div class="gs-kcoats">';
+  var h='<b class="gs-ksh">Dein Tier anpassen</b><label class="gs-ksname"><span>Name</span></label><div class="gs-ksf"><span>Fell</span><div class="gs-kcoats">';
   var cs=owned('coat');h+='<button type="button" data-coat="" aria-label="Standardfell" class="'+(!S.eq.coat?'on':'')+'" style="background:'+CO[0][1]+'"></button>';
   cs.forEach(function(k){var n=info(k);h+='<button type="button" data-coat="'+k+'" aria-label="'+esc(n.name)+'" class="'+(S.eq.coat===k?'on':'')+'" style="background:'+(CO[n.i]?CO[n.i][1]:'#8a5a36')+'"></button>';});
   h+='</div></div><div class="gs-ksf"><span>Hut</span><div class="gs-khats"><button type="button" data-hat="" class="'+(!S.eq.hat?'on':'')+'">Ohne</button>';

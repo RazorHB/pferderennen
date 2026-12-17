@@ -166,22 +166,22 @@ function boxPaint(){
 /* ---------- Rennen (Konzept 3) ---------- */
 var vR=$('vRace'),hud=document.createElement('div');hud.className='gs-khud';
 hud.innerHTML='<span class="gs-kpos"><b>–</b><small>/ 8</small></span><div class="gs-kprog"><div><b class="gs-krn">Derby</b><small class="gs-kmeta">1.600 m</small></div><i><u></u><em></em></i></div>'+
-  '<button type="button" class="gs-k3d">'+IC.cam+'<span>2D-Ansicht</span></button><span class="gs-ktime">0:00,00</span>';
+  '<span class="gs-ktime">0:00,00</span>';
 var stand=q('.gs-stand',vR),track=$('track');
 vR.insertBefore(hud,stand||track);
 var stam=document.createElement('div');stam.className='gs-kstam';stam.innerHTML='<div><b>Dein Lauf</b><small>0 %</small></div><i><u></u></i><span></span>';
 track.parentNode.insertBefore(stam,track.nextSibling);
-function set3d(on,keep){
-  if(!keep){S.gx.r3=!!on;save();}
+/* Rennen nur noch in 2D (Basti-Wunsch 17.12.): 3D bleibt immer aus. */
+function set3d(on,keep){on=false;
+  if(!keep){S.gx.r3=false;save();}
   var cv=$('racecv');
   if(on){R3.on=true;track.classList.add('hid3d');if(cv)cv.style.display='block';if(!R3.k3){R3.k3=1;R3.started=false;startR3d();}}
   else{R3.on=false;track.classList.remove('hid3d');if(cv)cv.style.display='none';}
   document.body.classList.toggle('gs-k3on',!!on);
-  q('.gs-k3d span',hud).textContent=on?'3D-Ansicht':'2D-Ansicht';
+  
 }
 /* 2D ist Standard wie im Konzept. 3D startet erst, wenn man es einschaltet (spart Akku auf dem Handy). */
-if(!S.gx.r3){R3.started=true;R3.on=false;}else R3.k3=1;
-q('.gs-k3d',hud).onclick=function(){set3d(!R3.on);};
+R3.started=true;R3.on=false;
 var t0=0,raf=0;
 function hudTick(){
   var ra=q('#lane0 .run-area'),w=ra?ra.clientWidth-100:1,xs=[];
