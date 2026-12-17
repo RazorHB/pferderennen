@@ -1170,9 +1170,7 @@ function race3d(){
   var fin=new T3.Mesh(new T3.PlaneGeometry(1.2,12.4),new T3.MeshBasicMaterial({map:chk}));fin.rotation.x=-Math.PI/2;fin.position.set(L,.04,0);sc.add(fin);
   var wood=M(0x8a6a44);[-7.8,7.8].forEach(function(z){sc.add(bx(wood,120,.08,.06,50,.5,z),bx(wood,120,.08,.06,50,.95,z));for(i=0;i<30;i++)sc.add(bx(wood,.14,1.1,.14,-8+i*4,.55,z));});
   var post=M(0xf4f4f0);sc.add(bx(post,.5,6,.5,L,3,-7),bx(post,.5,6,.5,L,3,7),bx(M(0xc9a24a,.5),.6,1.4,15.2,L,5.8,0));
-  var crowd=tex(function(g){g.fillStyle='#3a3f46';g.fillRect(0,0,128,128);for(var k=0;k<160;k++){g.fillStyle=['#e84e9b','#f5d90a','#2f6fd1','#f0eaff','#d6342c','#2e9a4d'][k%6];g.beginPath();g.arc(Math.random()*128,Math.random()*128,3,0,6.3);g.fill();}},24,2);
-  for(i=0;i<3;i++){sc.add(bx(M(0x7a5a3c),100,1.2,2.2,L/2,.6+i*1.2,-11-i*2.2));var cp=new T3.Mesh(new T3.PlaneGeometry(100,1.2),new T3.MeshBasicMaterial({map:crowd}));cp.position.set(L/2,1.75+i*1.2,-9.88-i*2.2);sc.add(cp);}
-  sc.add(bx(M(0xC98A2E),100,.3,8,L/2,5.4,-14.5));
+  /* Tribüne entfernt (Basti-Wunsch 17.12.) */
   var lf=M(0x3f8a3a);for(i=0;i<14;i++){var tg=new T3.Group(),sp2=new T3.Mesh(new T3.SphereGeometry(1,12,9),lf);sp2.scale.set(1.6,1.4,1.6);sp2.position.y=3.4;var tk=new T3.Mesh(new T3.CylinderGeometry(.25,.36,2.4,8),M(0x6b4a2a));tk.position.y=1.2;tg.add(tk,sp2);tg.position.set(-10+i*8,0,-20-Math.random()*5);var s3=.9+Math.random()*.7;tg.scale.set(s3,s3,s3);sc.add(tg);}
   var hl=new T3.Mesh(new T3.SphereGeometry(1,16,10),M(0x6aa65a,1));hl.scale.set(60,10,14);hl.position.set(30,-2,-60);sc.add(hl);
   var label=function(name,color,own){var c=document.createElement('canvas');c.width=256;c.height=64;var g=c.getContext('2d');g.fillStyle=own?'rgba(201,162,74,.95)':'rgba(35,38,42,.82)';g.fillRect(0,6,256,52);g.fillStyle=color;g.beginPath();g.arc(30,32,14,0,6.3);g.fill();g.fillStyle=own?'#23262a':'#fff';g.font='bold 26px sans-serif';g.textBaseline='middle';g.fillText(String(name).slice(0,12),54,33);var sp=new T3.Sprite(new T3.SpriteMaterial({map:new T3.CanvasTexture(c),transparent:true,depthTest:false}));sp.scale.set(3.2,.8,1);sp.position.y=3.2;return sp;};

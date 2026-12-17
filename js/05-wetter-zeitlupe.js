@@ -18,14 +18,8 @@
         setSlow(speed<1);vt+=(t-lastReal)*speed;lastReal=t;}
       cb(vt);
     });};
-    var WX=[['sun','Sonne'],['sun','Sonne'],['dusk','Abendrot'],['rain','Regen'],['snow','Schnee']];
-    function weather(){
-      var tr=document.getElementById('track');if(!tr)return;
-      tr.querySelectorAll('.gs-wx,.gs-wxtag').forEach(function(e){e.remove();});
-      var w=WX[Math.floor(Math.random()*WX.length)];
-      if(w[0]!=='sun'){var d=document.createElement('div');d.className='gs-wx '+w[0];d.setAttribute('aria-hidden','true');tr.appendChild(d);}
-      var tg=document.createElement('span');tg.className='gs-wxtag';tg.textContent='Wetter: '+w[1];tr.appendChild(tg);
-    }
+    /* Wetter entfernt (Basti-Wunsch 17.12.): es scheint immer die Sonne */
+    function weather(){var tr=document.getElementById('track');if(tr)tr.querySelectorAll('.gs-wx,.gs-wxtag').forEach(function(e){e.remove();});}
     if(typeof race==='function'){
       var _r=race;race=function(){
         var was=typeof running!=='undefined'&&running;_r.apply(this,arguments);

@@ -171,7 +171,6 @@ var stand=q('.gs-stand',vR),track=$('track');
 vR.insertBefore(hud,stand||track);
 var stam=document.createElement('div');stam.className='gs-kstam';stam.innerHTML='<div><b>Dein Lauf</b><small>0 %</small></div><i><u></u></i><span></span>';
 track.parentNode.insertBefore(stam,track.nextSibling);
-var WXN={sun:'Sonnen-Derby',dusk:'Abendrot-Derby',rain:'Regen-Derby',snow:'Schnee-Derby',fog:'Nebel-Derby',night:'Nacht-Derby'};
 function set3d(on,keep){
   if(!keep){S.gx.r3=!!on;save();}
   var cv=$('racecv');
@@ -199,8 +198,7 @@ function hudTick(){
 }
 var _race=race;race=function(){t0=performance.now();var r=_race.apply(this,arguments);if(!raf)raf=requestAnimationFrame(hudTick);return r;};
 function racePaint(){
-  var wt=q('#vRace .gs-wxtag'),m=wt&&/Wetter:\s*(\S+)/.exec(wt.textContent),WD={Sonne:'Sonnen-Derby',Abendrot:'Abendrot-Derby',Regen:'Regen-Derby',Schnee:'Schnee-Derby',Nebel:'Nebel-Derby',Nacht:'Nacht-Derby'};
-  var wx=window.GS_WXNOW?GS_WXNOW():'sun';q('.gs-krn',hud).textContent=(m&&WD[m[1]])||WXN[wx]||'Sonnen-Derby';
+  q('.gs-krn',hud).textContent='Sonnen-Derby';
   var tk=S.eq&&S.eq.track?info(S.eq.track).name:'Sandbahn';q('.gs-kmeta',hud).textContent='1.600 m · '+tk;
   var tr=S.eq&&S.eq.trail?info(S.eq.trail):null;q('.gs-kstam span').textContent=tr?'Laufspur: '+tr.name+' ('+R[tr.r].n+')':'Laufspur: keine';
   var n0=q('#lane0 .nm');if(n0&&n0.textContent.indexOf('Du ·')<0)n0.textContent='Du · '+(S.name||'Dein Pferd');

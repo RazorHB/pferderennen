@@ -18,14 +18,7 @@
       var h=t.slice(0,3).map(function(x,i){return '<button type="button" class="gs-toast" data-gs="'+x[0]+'" style="animation-delay:'+(i*.15)+'s"><i style="background:'+x[1]+'">'+svgI(x[2])+'</i><span><b>'+x[3]+'</b><small>'+x[4]+'</small></span></button>';}).join('');
       if(h!==lastT){lastT=h;tw.innerHTML=h;}
     }
-    // Rennbahn: Tribüne mit Zuschauern und Fahnen
-    var tr=$$('track');
-    if(tr&&!document.querySelector('.gs-stand')){
-      var st=document.createElement('div');st.className='gs-stand';st.setAttribute('aria-hidden','true');
-      var fl='';['#F5B83D','#4FA8FF','#E8455A','#6CC24A','#B58CFF'].forEach(function(c,i){fl+='<span class="gs-flag" style="left:'+(8+i*21)+'%;--f:'+c+'"></span>';});
-      st.innerHTML='<div class="roof"></div>'+fl+'<div class="crowd c1"></div><div class="crowd c2"></div><div class="crowd c3"></div><div class="rail"></div>';
-      tr.parentNode.insertBefore(st,tr);
-    }
+    // Tribüne entfernt (Basti-Wunsch 17.12.)
     // Konfetti, wenn dein Tipp gewinnt
     function confetti(){
       if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;

@@ -241,7 +241,7 @@ window.R3HOOK=function(o){
   var cl=$('gs-r3cam');if(cl){var tx2=INTRO?'Vorstellung':(lbl||(running?'Übersicht':''));if(cl.textContent!==tx2)cl.textContent=tx2;cl.style.opacity=tx2?1:0;}
 };
 window.GS_SETWX=function(w){WX3=w;};window.GS_WXNOW=function(){return WX3;};
-function pickWx(){if(window.GS_WXFIX){WX3=GS_WXFIX;return;}var L=['sun','sun','sun','dusk','rain','snow','fog','night'];if(EV&&EV.id==='xmas')L.push('snow','snow');WX3=L[rnd(L.length)];}
+function pickWx(){WX3='sun';return;/* Wetter entfernt (Basti-Wunsch 17.12.), immer Sonne */var L=['sun','sun','sun','dusk','rain','snow','fog','night'];if(EV&&EV.id==='xmas')L.push('snow','snow');WX3=L[rnd(L.length)];}
 pickWx();
 function introHtml(){var nm=S.name||'Dein Pferd',parts=[];
   try{if(S.eq.breed)parts.push(BR[info(S.eq.breed).i][0]);}catch(e){}
@@ -351,7 +351,7 @@ setInterval(function(){if(document.hidden||red)return;var c=rareFx();if(!c)retur
 var PF=[['none','Normal'],['saturate(1.35) contrast(1.05)','Kräftig'],['sepia(.35) saturate(1.2) hue-rotate(-8deg)','Warm'],['grayscale(1) contrast(1.1)','Schwarzweiß'],['sepia(.7) contrast(.9) brightness(1.05)','Vintage'],['saturate(1.5) hue-rotate(25deg) brightness(1.08)','Traum']];
 var pz=1,pf=0,pbg=0,pwx=0,PWX=[['','Klar'],['rain','Regen'],['snow','Schnee'],['dusk','Abendrot']];
 function photoExt(){var ph=$('gs-photo');if(!ph||ph.querySelector('.gs-pbar2'))return;
-  var bar=el('div','gs-pbar2');bar.innerHTML='<button type="button" class="chip" data-pf="1">Filter: Normal</button><button type="button" class="chip" data-pz="-1">Zoom −</button><button type="button" class="chip" data-pz="1">Zoom +</button><button type="button" class="chip" data-pbg="1">Hintergrund wechseln</button><button type="button" class="chip" data-pwx="1">Wetter: Klar</button>';
+  var bar=el('div','gs-pbar2');bar.innerHTML='<button type="button" class="chip" data-pf="1">Filter: Normal</button><button type="button" class="chip" data-pz="-1">Zoom −</button><button type="button" class="chip" data-pz="1">Zoom +</button><button type="button" class="chip" data-pbg="1">Hintergrund wechseln</button>';
   var pb=ph.querySelector('.gs-pbar');ph.insertBefore(bar,pb);
   var wx=el('div','gs-pwx');ph.appendChild(wx);
   bar.addEventListener('click',function(e){e.stopPropagation();var b=e.target.closest('button');if(!b)return;var img=ph.querySelector('.gs-ph');
@@ -374,7 +374,7 @@ function deco13(){
       h+='<button type="button" class="gs-evc" data-e="box" style="--ec:'+EV.c+'"><span class="gs-evi" aria-hidden="true">▣</span><span><b>'+EV.box+'box</b><small>Nur im Event, mit passenden Gegenständen, 250 Münzen</small></span><span class="btn alt">Wählen</span></button>';}
     else if(EVS.nx){h+='<div class="gs-evc"><span class="gs-evi" aria-hidden="true" style="background:#8a959e">◷</span><span><b>Nächstes Event: '+EVS.nx.n+'</b><small>Ab '+EVS.nx.from.toLocaleDateString('de-DE',{day:'numeric',month:'long'})+'</small></span></div>';}
     if(bar.__h!==h){bar.innerHTML=h;bar.__h=h;}
-    var hero=vM.querySelector('.hero');if(hero&&EV&&!red&&!hero.querySelector('.gs-evfx')){if(getComputedStyle(hero).position==='static')hero.style.position='relative';
+    var hero=vM.querySelector('.hero');if(false){/* fallende Event-Flocken entfernt, immer gutes Wetter */if(getComputedStyle(hero).position==='static')hero.style.position='relative';
       var fx=el('div','gs-evfx'+(EV.fx==='sun'?' up':''));fx.setAttribute('aria-hidden','true');var s='';
       for(var i=0;i<18;i++){var l=Math.random()*100,du=(5+Math.random()*6).toFixed(1),de=(-Math.random()*10).toFixed(1),sz=6+rnd(8),st='left:'+l.toFixed(0)+'%;animation-duration:'+du+'s;animation-delay:'+de+'s;--dx:'+(rnd(60)-30)+'px;';
         if(EV.fx==='snow')s+='<i style="'+st+'width:'+sz+'px;height:'+sz+'px;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff"></i>';
@@ -387,7 +387,7 @@ function deco13(){
   }
   // Rennen: Kamera und Vorstellung
   var cv=$('racecv');if(cv){var wrap=cv.parentNode;if(!wrap.classList.contains('gs-r3wrap')){wrap.classList.add('gs-r3wrap');
-      var wb=el('span','gs-r3wx','Wetter: '+WXN[WX3]);wb.id='gs-r3wx';wrap.appendChild(wb);var cb=el('span','gs-r3cam','');cb.id='gs-r3cam';wrap.appendChild(cb);
+      var cb=el('span','gs-r3cam','');cb.id='gs-r3cam';wrap.appendChild(cb);
       var row=el('div','gs-r3row');row.innerHTML='<button type="button" class="chip" data-cam="1"></button><button type="button" class="chip" data-intro="1"></button>';
       var lr=wrap.querySelector('.labrow');if(lr)lr.parentNode.insertBefore(row,lr.nextSibling);else wrap.appendChild(row);
       row.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.cam){var i=CAMS.map(function(c){return c[0];}).indexOf(X.cam);X.cam=CAMS[(i+1)%CAMS.length][0];}if(b.dataset.intro)X.intro=X.intro?0:1;save();paint();});}
