@@ -147,6 +147,7 @@ vI.onclick=function(e){
   if(e.target.closest('.gs-keq')&&isel&&!running){var n=info(isel);if(S.eq[n.slot]===isel)delete S.eq[n.slot];else S.eq[n.slot]=isel;save();paint();return;}
   if(e.target.closest('.gs-kget')){show('vShop');}
 };
+window.GS_KINV=function(c){if(c)icat=c;isel=null;show('vInv');};
 /* Shop bekommt dieselben Reiter */
 function shopTabs(){var v=$('vShop');if(v&&!q('.gs-ktabs',v))v.insertAdjacentHTML('afterbegin',tabs('vShop'));}
 $('vShop').addEventListener('click',function(e){var t=e.target.closest('[data-t]');if(t){e.stopPropagation();show(t.dataset.t);}},true);
