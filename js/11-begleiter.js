@@ -114,7 +114,7 @@ var RR=[0,0,0,0,0,0,1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,4,4,4,4,4,4,4, 0,2,3,0,1,1,2,4
 SL.pet={l:'Begleiter',i:PETS.map(function(p){return p[0];})};GS_ORIG.pet=0;CL.pet='Begleiter';CATS.splice(CATS.indexOf('tier'),0,'pet');
 var _inf=info;info=function(k){var o=_inf(k);if(o.slot==='pet')o.r=RR[o.i]||0;return o;};
 if(window.GS_REPOOL)GS_REPOOL();
-function petSvg(i,cls){var p=PETS[i];return '<svg class="'+cls+' pa-'+p[1]+'" viewBox="-2 -6 48 38" role="img" aria-label="Begleiter: '+p[0]+'"><ellipse cx="21" cy="30" rx="15" ry="2.2" fill="#000" opacity=".2"/><g class="pall">'+p[2]()+'</g></svg>';}
+function petSvg(i,cls){var p=PETS[i];return '<svg class="'+cls+' pa-'+p[1]+'" viewBox="-2 -6 48 38" role="img" aria-label="Begleiter: '+p[0]+'"><ellipse cx="21" cy="30" rx="15" ry="2.2" fill="#000" opacity=".2"/><g class="pall">'+(window.GS_PETSTYLE?GS_PETSTYLE(p[2]()):p[2]())+'</g></svg>';}
 window.GS_PETSVG=petSvg;
 var _thp=tileHtml;tileHtml=function(k){var n=info(k);if(n.slot!=='pet')return _thp(k);return '<div class="tile" style="--c:'+R[n.r].c+'">'+petSvg(n.i,'gs-pettile')+'<span>'+n.name+'</span></div>';};
 function gS(){return (0,eval)('S');}
