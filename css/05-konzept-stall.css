@@ -1,0 +1,90 @@
+/* ===== Mein Stall (Konzept 2) und Handy-Menü (Hauptmenü Handy) ===== */
+#gs-kbarn{position:fixed;inset:0;z-index:-1;display:none;background:#3B2414;overflow:hidden}
+body.gs-k.gs-kv-vStall #gs-kbarn{display:block}
+#gs-kbarn svg{position:absolute;inset:0}
+#gs-kbarn.gs-kroom::after{content:"";position:absolute;inset:0;background:var(--rm) center/cover no-repeat;opacity:.92}
+.gs-kbeam{position:absolute;left:39%;top:8%;width:13%;height:78%;background:linear-gradient(180deg,rgba(255,226,160,.55),rgba(255,226,160,0));transform-origin:top;animation:gsKbeam 9s ease-in-out infinite;pointer-events:none}
+@keyframes gsKbeam{0%,100%{transform:translateX(0) skewX(-14deg);opacity:.35}50%{transform:translateX(40px) skewX(-14deg);opacity:.55}}
+.gs-klamp{position:absolute;top:0;width:30px;height:120px;transform-origin:top center;animation:gsKswing 4.5s ease-in-out infinite;background:linear-gradient(#2A180C,#2A180C) 50% 0/2px 76px no-repeat}
+.gs-klamp::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:40px;border-radius:10px;background:#FFD36B;box-shadow:0 0 40px 18px rgba(255,200,100,.5);animation:gsKflick 2.4s infinite}
+.gs-klamp.l1{left:28%}.gs-klamp.l2{left:70%;animation-duration:5.2s}
+@keyframes gsKswing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes gsKflick{0%,100%{opacity:.85}45%{opacity:1}50%{opacity:.7}55%{opacity:.95}}
+.gs-kvig{position:absolute;inset:0;background:radial-gradient(ellipse at 52% 55%,rgba(0,0,0,0) 40%,rgba(20,10,4,.55) 100%)}
+body.gs-k.gs-kv-vStall #gs-ktop{background:linear-gradient(180deg,rgba(40,22,10,.8),rgba(40,22,10,0))}
+.gs-ktitle small{display:block;font:500 .75rem Inter,system-ui,sans-serif;color:#F0DCC0}
+.gs-kshare{height:40px;padding:0 14px!important;margin-left:6px;font-size:.92rem!important;display:inline-flex!important;align-items:center;gap:6px;white-space:nowrap}
+body:not(.gs-kv-vStall) .gs-kshare{display:none!important}
+body.gs-k #vStall,body.gs-k #vStall .stall{background:none!important;border:0!important;box-shadow:none!important;padding:0;color:#FFF8EC}
+body.gs-k #vStall .stall>h2,body.gs-k #vStall .stall>p.sub,body.gs-k #vStall .namebox,body.gs-k #vStall #cats,body.gs-k #vStall #inv,body.gs-k #vStall #gs-acts,body.gs-k #vStall .stall>#gs-decop,body.gs-k #vStall #gs-breed{display:none!important}
+body.gs-k #vStall .stall{display:grid;grid-template-columns:1fr;grid-template-areas:"pv" "views" "r" "l";gap:12px}
+body.gs-k #vStall .pvw{grid-area:pv;height:min(58vh,380px);margin:0;background:none!important;border:0!important;box-shadow:none!important;overflow:visible}
+body.gs-k #vStall .pvw::before,body.gs-k #vStall .pvw .gs-lamp{display:none!important}
+body.gs-k #vStall #pv{width:100%;height:100%;background:none!important;display:grid;place-items:end center;transition:transform .5s ease}
+body.gs-k #vStall #pv>svg{width:min(100%,460px);height:auto;max-height:100%;filter:drop-shadow(0 14px 10px rgba(30,15,5,.45))}
+body.gs-k #vStall .pvw[data-view="Links"] #pv{transform:scaleX(-1)}
+body.gs-k #vStall .pvw[data-view="Nah"] #pv{transform:scale(1.25) translateY(8%)}
+body.gs-k #vStall .pvw[data-view="360°"] #pv>svg{animation:gsK360 6s linear infinite}
+@keyframes gsK360{0%{transform:scaleX(1)}25%{transform:scaleX(.15)}50%{transform:scaleX(-1)}75%{transform:scaleX(.15)}100%{transform:scaleX(1)}}
+.gs-kviews{grid-area:views;justify-self:center;display:flex;gap:6px;padding:6px;border-radius:18px;background:rgba(14,26,36,.86);border:1px solid rgba(255,255,255,.14)}
+.gs-kviews button{height:40px;padding:0 14px;border:0;border-radius:13px;background:none;color:#FFF8EC;font:600 .95rem Fredoka,system-ui,sans-serif;cursor:pointer}
+.gs-kviews button.on{background:#F5B83D;color:#3A2408}
+.gs-kspan{padding:14px;border-radius:18px;background:rgba(14,26,36,.86);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:12px;min-width:0}
+.gs-ksl{grid-area:l}.gs-ksr{grid-area:r}
+.gs-ksh{font:600 1.1rem Fredoka,system-ui,sans-serif}
+.gs-kstabs,.gs-khats{display:flex;flex-wrap:wrap;gap:6px}
+.gs-kstabs button,.gs-khats button{height:32px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#FFF8EC;font:600 .75rem Inter,system-ui,sans-serif;cursor:pointer}
+.gs-khats button{border-radius:10px;height:34px}
+.gs-kstabs button.on,.gs-khats button.on{background:#F5B83D;color:#3A2408;border-color:#FFE6A3}
+.gs-ksg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:330px;overflow:auto}
+.gs-ksi{position:relative;height:88px;border-radius:14px;border:2px solid transparent;background-size:cover!important;background-position:center!important;color:#FFF8EC;display:flex;align-items:flex-end;padding:8px;font:600 .75rem Inter,system-ui,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.8);cursor:pointer;text-align:left;background-color:#213443}
+.gs-ksi.on{border-color:#F5B83D}
+.gs-ksi.lk{filter:saturate(.5) brightness(.7)}
+.gs-ksi em{position:absolute;top:6px;right:6px;font-style:normal;font-size:.62rem;padding:2px 6px;border-radius:999px;background:rgba(14,26,36,.85)}
+.gs-kspet{flex-direction:column;align-items:center;justify-content:flex-end;border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.gs-kstile{width:56px;height:56px;display:grid;place-items:center}
+.gs-kstile .tile{width:56px!important;height:56px!important;min-height:0!important;padding:0!important;border:0!important;background:none!important}
+.gs-kstile .tile>span{display:none!important}
+.gs-kshint{font-size:.72rem;color:#C9D3DA}
+.gs-ksdeco details{background:none!important;border:0!important;padding:0!important}
+.gs-ksdeco summary{display:none}
+.gs-ksname{display:grid;gap:4px;font-size:.8rem;font-weight:600;color:#F0DCC0}
+.gs-ksname input{width:100%;box-sizing:border-box;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#FFF8EC;padding:0 10px;font:600 .95rem Inter,system-ui,sans-serif}
+.gs-ksf{display:grid;gap:8px}
+.gs-ksf>span{font-size:.8rem;font-weight:600;color:#F0DCC0}
+.gs-kcoats{display:flex;flex-wrap:wrap;gap:8px}
+.gs-kcoats button{width:40px;height:40px;border-radius:50%;border:3px solid rgba(255,255,255,.25);cursor:pointer}
+.gs-kcoats button.on{border-color:#F5B83D}
+.gs-ksslot{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:12px;border:0;background:rgba(255,255,255,.06);color:#FFF8EC;text-align:left;cursor:pointer}
+.gs-ksslot span{display:grid}
+.gs-ksslot small{font-size:.72rem;color:#C9D3DA}
+.gs-ksslot b{font-size:.88rem;font-weight:600}
+@media (orientation:landscape) and (min-width:760px){
+  body.gs-k #vStall .stall{grid-template-columns:290px minmax(0,1fr) 290px;grid-template-areas:"l pv r" "l views r";align-items:start}
+  body.gs-k #vStall .pvw{height:calc(100vh - 220px);min-height:300px}
+}
+
+/* ===== Handy-Menü wie „Hauptmenü Handy“ (Hochformat) ===== */
+@media not ((orientation:landscape) and (min-width:640px)){
+  body.gs-k .gs-kside{display:block}
+  body.gs-k .gs-ktasks{display:none}
+  body.gs-k .gs-kev{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(14,26,36,.85)}
+  body.gs-k .gs-kev::before{content:"";width:30px;height:30px;border-radius:10px;background:#8FD3FF;flex:none}
+  body.gs-k .gs-kev small,body.gs-k .gs-kevs{display:none}
+  body.gs-k .gs-kev b{font-size:.85rem;margin:0}
+  body.gs-k .gs-kev .gs-kevd{margin:0;font-weight:500;font-size:.8rem}
+  body.gs-k .gs-kev .gs-kevd::before{content:"· "}
+  body.gs-k.gs-knotes .gs-ktasks{display:block;position:fixed;top:64px;right:10px;width:min(300px,calc(100vw - 20px));z-index:46}
+  body.gs-k.gs-knotes #vMenu .gs-toasts{top:200px}
+  body.gs-k.gs-kv-vMenu #toRace{display:flex!important;align-items:center;justify-content:center;width:calc(100% - 48px);height:64px;margin:14px auto 0;border-radius:20px;font-size:1.5rem}
+  body.gs-k #vMenu .hero{margin-top:14px}
+  body.gs-k #bnav{bottom:0;padding:6px 0 calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-around;background:rgba(14,26,36,.94)!important;border-top:1px solid rgba(255,255,255,.12)!important}
+  body.gs-k #bnav button{background:none!important;border:0!important;box-shadow:none!important;width:72px;height:56px}
+  body.gs-k #bnav button.on{background:rgba(245,184,61,.14)!important}
+  body.gs-k #bnav button>span{font-size:12px}
+  body.gs-k #bnav .gs-kgo{display:none!important}
+  body.gs-k .gs-kbdot{top:0;right:10px}
+  body.gs-k{padding-bottom:96px}
+}
+body.gs-k .view{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media (max-width:520px){.gs-kshare{width:40px;padding:0!important;justify-content:center;font-size:0!important;gap:0}.gs-kshare svg{width:18px;height:18px}.gs-ktitle{font-size:1.1rem}}
