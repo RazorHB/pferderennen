@@ -44,7 +44,7 @@ function leftHtml(){
   ['Gebäude','Deko','Begleiter'].forEach(function(t){h+='<button type="button" data-tab="'+t+'" class="'+(t===tab?'on':'')+'">'+t+'</button>';});
   h+='</div>';
   if(tab==='Gebäude'){
-    h+='<div class="gs-ksg"><button type="button" data-k="" class="gs-ksi'+(!S.eq.room?' on':'')+'" style="background:linear-gradient(160deg,#A8703E,#5A3520)"><span>Holzscheune</span></button>';
+    h+='<div class="gs-ksg"><button type="button" data-k="" class="gs-ksi'+(!S.eq.room?' on':'')+'" style="background:'+(window.GS_ROOMBG?GS_ROOMBG(-1):'linear-gradient(160deg,#A8703E,#5A3520)').replace(/"/g,"'")+'"><span>Holzscheune</span></button>';
     all('room').forEach(function(k){var n=info(k);if(n.stub)return;var has=S.inv.indexOf(k)>=0;
       h+='<button type="button" data-k="'+k+'" class="gs-ksi'+(S.eq.room===k?' on':'')+(has?'':' lk')+'" style="background:'+RM[n.i].replace(/"/g,"'")+'"><span>'+esc(n.name)+'</span>'+(has?'':'<em>Gesperrt</em>')+'</button>';});
     h+='</div><small class="gs-kshint">Gesperrte Ställe gibt es im Shop oder in Lootboxen.</small>';

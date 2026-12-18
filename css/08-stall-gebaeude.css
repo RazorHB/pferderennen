@@ -1,0 +1,8 @@
+/* Stall: Gebäude ist das Hintergrundbild selbst, keine Farbfläche darüber */
+#gs-kbarn.gs-kroom::after{display:none!important}
+/* Deko steht hinter dem Tier, damit nichts das Pferd verdeckt */
+body.gs-k #vStall .pvw{position:relative}
+body.gs-k #vStall .pvw .gs-deco{z-index:0}
+body.gs-k #vStall #pv{position:relative;z-index:1}
+/* Die fest eingebaute Scheunen-Deko (Heu, Blumen) ist weg, jetzt kommt alles aus „Deko“ */
+.gs-ksi{background-position:center bottom!important}
