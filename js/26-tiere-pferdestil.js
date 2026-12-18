@@ -208,13 +208,18 @@ function shade(svg){var a=svg.indexOf('>')+1,b=svg.lastIndexOf('</svg>');if(a<1|
 window.GS_SHADE=shade;
 /* Begleiter: Umriss, Licht von oben links, Schatten unten, Glanzpunkt, wie bei den Pferden */
 var PSN=0;
-window.GS_PETSTYLE=function(inner){var u='ps'+(PSN++);
+/* Begleiter-Größen zueinander (großer Hund, Pony, Lama = 1). Gilt im Rennen, im Stall und im Menü, nicht in Shop-Kacheln. */
+var PSZ=[1.1,1.1,1,1,.75,.75,.75,.7,.7,.65,.65,.7,1,.75,.65,.65,.7,.65,.65,.75,.7,1,1,.7,.9,.8,.9,.6,.65,.8,.8,.85,.85,1,.8,1,.7,.75,.65];
+window.GS_PETSZ=PSZ;
+(function(){var st=document.createElement('style');st.textContent='.gs-psz{transform:translate(21px,30px) scale(var(--k)) translate(-21px,-30px)}.tile .gs-psz,.gs-pettile .gs-psz{transform:none}';document.head.appendChild(st);})();
+window.GS_PETSTYLE=function(inner,pi){var u='ps'+(PSN++);
   var m=inner.replace(/ id="([^"]+)"/g,' id="$1'+u+'"').replace(/url\(#([^)]+)\)/g,'url(#$1'+u+')');
   return '<defs><mask id="'+u+'m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-10" y="-14" width="66" height="54">'+m+'</mask>'+
     '<linearGradient id="'+u+'v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>'+
     '<radialGradient id="'+u+'r" cx=".4" cy=".3" r=".45"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>'+
     '<g stroke="#000" stroke-opacity=".28" stroke-width=".6" stroke-linejoin="round">'+inner+'</g>'+
     '<g mask="url(#'+u+'m)" pointer-events="none"><rect x="-10" y="-14" width="66" height="54" fill="url(#'+u+'v)"/><rect x="-10" y="-14" width="66" height="54" fill="url(#'+u+'r)"/></g>';};
+var _pst=window.GS_PETSTYLE;window.GS_PETSTYLE=function(inner,pi){var k=PSZ[pi]||1;return '<g class="gs-psz" style="--k:'+k+'">'+_pst(inner,pi)+'</g>';};
 
 /* Größen passend zueinander (Pferd = 1), Bezugspunkt am Boden. Kleine Tiere nicht unter 0,5, damit man sie noch erkennt. */
 var SZ={'Esel':.8,'Einhorn':1,'Giraffe':1,'Taube':.55,'Schwein':.8,'Kuh':1,'Schildkröte':.65,'Schaf':.8,'Nilpferd':1.1,'Turbo-Igel':.7,'Pinguin':.65,'Drache':1.05,
