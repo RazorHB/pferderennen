@@ -70,7 +70,7 @@ function race(){
   document.querySelectorAll(".lane").forEach(function(l){l.classList.remove("win");l.classList.add("run")});
   paint();
   var w=document.querySelector(".run-area").clientWidth-88-12;
-  var p=H.map(function(){return 0}),v=H.map(function(){return 0}),last=performance.now();
+  var p=H.map(function(){return 0}),v=H.map(function(){return 0}),last=performance.now();window.GS_RV=v;window.GS_RP=p;
   function frame(t){
     var dt=Math.max(0,Math.min((t-last)/1000,.05));last=t;var done=false;
     for(var i=0;i<H.length;i++){

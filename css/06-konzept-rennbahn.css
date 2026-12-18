@@ -1,0 +1,53 @@
+/* ===== Rennbahn wie Konzept 3: eine Sandfläche, Pferde hintereinander, Anzeigen im Bild ===== */
+body.gs-k #track.gs-kr{position:relative;display:block;height:calc(var(--kr-top) + 7*var(--kr-gap) + 150px);padding:0;margin:0 0 10px;border-radius:18px;overflow:hidden;
+  --kr-top:136px;--kr-gap:31px}
+body.gs-k #track.gs-kr:not(.gs-ktk){background:
+  radial-gradient(90px 18px at 22% 62%,rgba(255,236,200,.16),transparent),radial-gradient(120px 22px at 68% 82%,rgba(110,64,28,.18),transparent),
+  linear-gradient(180deg,#C98F52 0,#B98146 40%,#8C5A2C 100%)!important}
+.gs-krsky{position:absolute;left:0;right:0;top:0;height:calc(var(--kr-top) - 4px);pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,#F7A25B 0%,#FFD08A 45%,#FFE9C2 100%)}
+.gs-krsky::before{content:"";position:absolute;left:-10%;right:-10%;bottom:10px;height:44px;border-radius:50% 50% 0 0/100% 100% 0 0;
+  background:radial-gradient(120% 100% at 30% 100%,#7FB35A,#5E9842)}
+.gs-krsky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;
+  background:repeating-linear-gradient(90deg,#FFF8EC 0 6px,transparent 6px 64px) 0 0/100% 16px,linear-gradient(#FFF8EC,#FFF8EC) 0 3px/100% 3px no-repeat,linear-gradient(#E9DCC6,#E9DCC6) 0 10px/100% 2px no-repeat}
+.gs-krsun{position:absolute;right:18%;top:14px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#FFF4D6,#FFD36B 60%,rgba(255,211,107,0) 72%);opacity:.9}
+.gs-krflag{position:absolute;bottom:16px;width:3px;height:40px;background:#E9E1D3}
+.gs-krflag i{position:absolute;left:3px;top:1px;width:22px;height:14px;transform-origin:left center;animation:gsKrWave 1.4s ease-in-out infinite}
+@keyframes gsKrWave{0%,100%{transform:skewY(-8deg)}50%{transform:skewY(8deg) scaleX(.9)}}
+.gs-krstreak{position:absolute;height:3px;width:90px;border-radius:3px;background:rgba(255,248,236,.3);pointer-events:none;z-index:1;opacity:0}
+#track.gs-krun .gs-krstreak{opacity:1;animation:gsKrStreak 1.1s linear infinite}
+@keyframes gsKrStreak{from{transform:translateX(420px)}to{transform:translateX(-160px)}}
+.gs-krvig{position:absolute;inset:0;box-shadow:inset 0 0 90px rgba(0,0,0,.4);pointer-events:none;z-index:40;border-radius:18px}
+/* Spuren übereinander, vorne größer */
+body.gs-k #track.gs-kr .lane{position:absolute;left:0;right:0;top:calc(var(--kr-top) + var(--d,0)*var(--kr-gap));height:var(--kr-gap);display:block;z-index:calc(5 + var(--d,0));margin:0}
+body.gs-k #track.gs-kr .run-area{position:absolute;left:0;right:0;top:0;height:100%;background:none!important;overflow:visible}
+body.gs-k #track.gs-kr .lane .run-area{background:none!important}
+body.gs-k #track.gs-kr .run-area::after{display:none}
+body.gs-k #track.gs-kr .horse{--hs:calc(.78 + var(--d,0)*.05);width:calc(92px*var(--hs));height:calc(62px*var(--hs));top:auto;bottom:-6px;left:6px}
+body.gs-k #track.gs-kr .horse::after{content:"";position:absolute;left:-14px;bottom:2px;width:36px;height:16px;border-radius:50%;background:rgba(222,180,120,.6);opacity:0;pointer-events:none}
+body.gs-k #track.gs-kr .lane.run .horse::after{animation:gsKrPuff .7s ease-out infinite}
+@keyframes gsKrPuff{0%{transform:translateX(0) scale(.4);opacity:.8}100%{transform:translateX(-40px) scale(1.5);opacity:0}}
+/* Namen: vor dem Rennen als Knopf zum Tippen, im Rennen nur „Du“ */
+body.gs-k #track.gs-kr .tag{position:absolute;left:auto;right:34px;top:50%;transform:translateY(-50%);z-index:3;max-width:118px;font-size:.62rem!important;padding:2px 8px!important}
+body.gs-k #track.gs-kr.gs-krun .tag{opacity:0;pointer-events:none;transition:opacity .3s}
+body.gs-k #track.gs-kr .gs-krme{position:absolute;left:50%;top:-14px;transform:translateX(-50%);white-space:nowrap;padding:2px 8px;border-radius:999px;background:#F5B83D;color:#3A2408;font:700 .6rem Inter,system-ui,sans-serif;pointer-events:none;opacity:0}
+body.gs-k #track.gs-kr.gs-krun .gs-krme{opacity:1}
+/* Ziel: Pfosten mit Schachbrett über die ganze Bahn */
+.gs-krgoal{position:absolute;right:20px;top:calc(var(--kr-top) - 30px);width:12px;bottom:60px;z-index:30;pointer-events:none;
+  background:repeating-conic-gradient(#1B1B1B 0 25%,#FFF8EC 0 50%) 0 0/12px 12px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.gs-krgoal::before{content:"ZIEL";position:absolute;top:-18px;left:50%;transform:translateX(-50%);padding:1px 6px;border-radius:6px;background:#1B1B1B;color:#FFF8EC;font:700 .55rem Inter,system-ui,sans-serif}
+/* Anzeigen im Bild */
+body.gs-k #track.gs-kr>.gs-khud{position:absolute;left:8px;right:8px;top:8px;margin:0;z-index:45;flex-wrap:nowrap}
+body.gs-k #track.gs-kr>.gs-khud .gs-kprog{flex:1 1 auto;min-width:0}
+body.gs-k #track.gs-kr>.gs-khud>*{background:rgba(14,26,36,.86)!important;border-color:rgba(255,255,255,.14)!important;backdrop-filter:blur(6px)}
+body.gs-k #track.gs-kr>.gs-kstam{position:absolute;left:8px;bottom:8px;margin:0;z-index:45;width:min(58%,260px);background:rgba(14,26,36,.86);border-color:rgba(255,255,255,.14)}
+.gs-krend{position:absolute;right:8px;bottom:8px;z-index:45;height:56px;padding:0 22px;border-radius:18px;border:2px solid #FFE6A3;
+  background:linear-gradient(180deg,#FFD36B,#F5B83D 55%,#E09A22);color:#3A2408;font:700 1.05rem Fredoka,system-ui,sans-serif;
+  box-shadow:0 6px 0 #A86A14,0 10px 20px rgba(0,0,0,.35);cursor:pointer}
+.gs-krend:active{transform:translateY(3px);box-shadow:0 3px 0 #A86A14,0 6px 12px rgba(0,0,0,.35)}
+.gs-krend[disabled]{filter:grayscale(.6) brightness(.85);cursor:default;box-shadow:0 3px 0 #6b5a3a}
+.gs-krend.on{animation:gsKrPulse .6s ease-in-out 3}
+@keyframes gsKrPulse{50%{transform:scale(1.06)}}
+.gs-krspark{position:absolute;width:8px;height:8px;transform:rotate(45deg);background:#FFD36B;box-shadow:0 0 10px #FFB547;pointer-events:none;animation:gsKrSpark .8s ease-out forwards}
+@keyframes gsKrSpark{to{transform:translate(-60px,4px) rotate(45deg) scale(0);opacity:0}}
+@media (min-width:700px){body.gs-k #track.gs-kr{--kr-top:150px;--kr-gap:40px}body.gs-k #track.gs-kr .horse{--hs:calc(1.2 + var(--d,0)*.07)}}

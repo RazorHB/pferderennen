@@ -125,11 +125,12 @@ function invRender(){
       '<span class="gs-kart">'+tileHtml(k)+'</span><b>'+esc(n.name)+'</b><small>'+R[n.r].n+' · '+(on?'Angelegt':(has?'Freigeschaltet':'Gesperrt'))+'</small></button>';});
   if(!shown)h+='<p class="gs-kempty">In dieser Seltenheit gibt es hier nichts.</p>';
   h+='</div></div>';
-  var k=isel,n=k?info(k):null,has=k&&S.inv.indexOf(k)>=0,on=k&&S.eq[n.slot]===k;
+  /* Wie im Konzept: Ohne Auswahl zeigt die Vorschau das angelegte oder zuletzt erhaltene Teil dieser Kategorie */
+  var k=isel||(S.eq[icat]&&ks.indexOf(S.eq[icat])>=0?S.eq[icat]:null)||S.inv.filter(function(x){return ks.indexOf(x)>=0;}).pop()||null,n=k?info(k):null,has=k&&S.inv.indexOf(k)>=0,on=k&&S.eq[n.slot]===k;
   var all=ks.length,ownc=ks.filter(function(x){return S.inv.indexOf(x)>=0;}).length;
-  h+='<aside class="gs-kpv"><div class="gs-kpvh"><b>Vorschau</b><small>'+(k?esc(CL[n.slot]||n.label||''):'Dein Pferd')+'</small></div><div class="gs-kpvs">'+previewHtml(k)+'</div>';
+  h+='<aside class="gs-kpv"><div class="gs-kpvh"><b>Vorschau</b><small>'+(k?(isel?'Ausgewählt':(on?'Angelegt':'Zuletzt erhalten')):'Dein Pferd')+'</small></div><div class="gs-kpvs">'+previewHtml(k)+'</div>';
   if(k){h+='<small class="gs-kpr" style="color:'+R[n.r].c+'">'+R[n.r].n+'</small><b class="gs-kpn">'+esc(n.name)+'</b>'+
-    (has?'<button type="button" class="btn gs-keq">'+(on?'Ablegen':'Ausrüsten')+'</button>':'<button type="button" class="btn alt gs-kget">Gesperrt · im Shop oder in Lootboxen</button>');}
+    (has?'<button type="button" class="btn gs-keq" data-k="'+k+'">'+(on?'Ablegen':'Ausrüsten')+'</button>':'<button type="button" class="btn alt gs-kget">Gesperrt · im Shop oder in Lootboxen</button>');}
   else h+='<b class="gs-kpn">'+esc(S.name||'Dein Pferd')+'</b><p class="gs-kpt">Tippe auf einen Gegenstand, um ihn hier anzuprobieren.</p>';
   h+='<div class="gs-kcol"><div><b>Sammelfortschritt</b><b>'+ownc+' / '+all+'</b></div><div class="gs-kbars">';
   R.forEach(function(r,i){var t=ks.filter(function(x){return info(x).r===i;}),o=t.filter(function(x){return S.inv.indexOf(x)>=0;}).length;
@@ -144,7 +145,7 @@ vI.onclick=function(e){
   if(r){ir=+r.dataset.r;invRender();return;}
   if(f){var i=S.fav.indexOf(f.dataset.f);if(i<0)S.fav.push(f.dataset.f);else S.fav.splice(i,1);save();invRender();return;}
   if(k){isel=k.dataset.k;invRender();return;}
-  if(e.target.closest('.gs-keq')&&isel&&!running){var n=info(isel);if(S.eq[n.slot]===isel)delete S.eq[n.slot];else S.eq[n.slot]=isel;save();paint();return;}
+  var eqb=e.target.closest('.gs-keq');if(eqb&&eqb.dataset.k&&!running){var kk=eqb.dataset.k,n=info(kk);if(S.eq[n.slot]===kk)delete S.eq[n.slot];else S.eq[n.slot]=kk;save();paint();invRender();return;}
   if(e.target.closest('.gs-kget')){show('vShop');}
 };
 window.GS_KINV=function(c){if(c)icat=c;isel=null;show('vInv');};
@@ -191,7 +192,7 @@ function hudTick(){
   q('.gs-kpos b',hud).textContent=pos+'.';q('.gs-kpos small',hud).textContent='/ '+xs.length;
   q('.gs-kprog u',hud).style.width=Math.min(100,Math.round(lead/Math.max(1,w)*100))+'%';
   q('.gs-kprog em',hud).style.left=Math.min(100,Math.round(me/Math.max(1,w)*100))+'%';
-  var f=Math.min(100,Math.round(me/Math.max(1,w)*100));q('.gs-kstam small').textContent=f+' %';q('.gs-kstam u').style.width=f+'%';
+  if(!track.classList.contains('gs-kr')){var f=Math.min(100,Math.round(me/Math.max(1,w)*100));q('.gs-kstam small').textContent=f+' %';q('.gs-kstam u').style.width=f+'%';}
   if(running&&t0){var s=(performance.now()-t0)/1000;q('.gs-ktime',hud).textContent=Math.floor(s/60)+':'+('0'+(s%60).toFixed(2)).slice(-5).replace('.',',');}
   if(running&&!hudTick.n){hudTick.n=1;setTimeout(function(){hudTick.n=0;},500);try{racePaint();}catch(e){}}
   raf=(running||cur==='vRace')?requestAnimationFrame(hudTick):0;

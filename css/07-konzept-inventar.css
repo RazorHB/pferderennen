@@ -1,0 +1,19 @@
+/* ===== Inventar wie Konzept 4: ein großes Panel, Kategorien links, Filter oben, Kacheln, Vorschau mit „Ausrüsten“ ===== */
+body.gs-k .gs-kinv{padding:12px;border-radius:22px;background:linear-gradient(180deg,rgba(24,39,51,.96),rgba(15,26,34,.96));border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+body.gs-k .gs-kpv .gs-keq{background:linear-gradient(180deg,#FFD36B,#F5B83D 55%,#E09A22);color:#3A2408;border:2px solid #FFE6A3;font-family:Fredoka,system-ui,sans-serif;font-weight:700;box-shadow:0 4px 0 #A86A14}
+body.gs-k .gs-kpvs{background:radial-gradient(circle at 50% 75%,rgba(245,184,61,.4),transparent 60%),linear-gradient(180deg,#3B5A70,#1B2B38)}
+body.gs-k .gs-kcard{min-height:138px}
+/* Handy: Kategorien als Leiste links wie im Konzept, Kacheln daneben */
+@media (max-width:759px){
+  body.gs-k .gs-kinv{grid-template-columns:104px minmax(0,1fr);grid-template-areas:"tabs tabs" "pv pv" "cats mid";gap:10px 8px;padding:10px}
+  body.gs-k .gs-kcats{flex-direction:column;overflow:visible;gap:5px;align-self:start;position:sticky;top:64px}
+  body.gs-k .gs-kcats button{flex-direction:column;align-items:flex-start;gap:1px;padding:7px 8px;font-size:.74rem;text-align:left;width:100%}
+  body.gs-k .gs-kcats button span{white-space:normal;line-height:1.15}
+  body.gs-k .gs-kcats button b{font-size:.6rem}
+  body.gs-k .gs-kgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body.gs-k .gs-kcard{min-height:128px;padding:8px 6px}
+  body.gs-k .gs-kart,body.gs-k .gs-kart .tile{width:64px!important;height:64px!important}
+  body.gs-k .gs-kcard b{font-size:.74rem}
+  body.gs-k .gs-krf{flex-wrap:wrap;overflow:visible;gap:5px}
+  body.gs-k .gs-krf button{padding:4px 9px;font-size:.66rem}
+}
