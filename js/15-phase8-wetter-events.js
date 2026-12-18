@@ -323,7 +323,7 @@ function cupsSvg(){var got=Object.keys(CUPS).filter(function(k){return X.ach&&X.
 var CATSVG='<g transform="translate(30 -1)"><ellipse cx="0" cy="10" rx="11" ry="5" fill="#a6a8ad"/><circle cx="9" cy="6" r="5" fill="#a6a8ad"/><path d="M5.6 2.4L6.6-2L9 1.6ZM10 1.4L12.4-2.4L13.4 2.6Z" fill="#a6a8ad"/><path d="M7.4 6.4q1 .8 2 0M10.6 6.2q1 .8 2 0" stroke="#3a3a3a" stroke-width=".6" fill="none"/><path class="gs-ctail" d="M-10 10q-8 1-8-5" stroke="#a6a8ad" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>';
 /* Weniger Deko (Basti-Wunsch 18.12.): nur Dinge, die in einen Stall gehören, jedes mit festem Platz.
    Gekaufte Teile bleiben im Spielstand gespeichert, werden aber nicht mehr gezeigt. */
-var DECO_SHOW=['sign','lantern','trophy','hay','feed','trough'];window.GS_DECO_SHOW=DECO_SHOW;
+var DECO_SHOW=['sign','hay','feed','trough'];window.GS_DECO_SHOW=DECO_SHOW;
 DECO=DECO.filter(function(d){return DECO_SHOW.indexOf(d[0])>=0;});
 function decoHtml(id){var d=DECO.filter(function(x){return x[0]===id;})[0];if(!d)return '';
   return d[4].replace('__CAT__',CATSVG).replace('__NAME__',esc((S.name||'Dein Pferd').slice(0,12))).replace('__CUPS__',cupsSvg());}
