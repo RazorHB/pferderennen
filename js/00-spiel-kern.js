@@ -1294,5 +1294,6 @@ function hv(cv,vid){
   }
   frame();
 }
-var _show2=show;show=function(id){_show2(id);if(id==='vMenu'||id==='vStall')startHv(id);};
+/* Hauptmenü zeigt das gezeichnete Pferd wie auf der Rennbahn, kein 3D (Basti-Wunsch 18.12.) */
+var _show2=show;show=function(id){_show2(id);if(id==='vStall')startHv(id);};
 build();paint();newField();show('vMenu');
