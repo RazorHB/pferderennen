@@ -1,0 +1,28 @@
+/* Stall: Gebäude ist das Hintergrundbild selbst, keine Farbfläche darüber */
+#gs-kbarn.gs-kroom::after{display:none!important}
+/* Deko steht hinter dem Tier, damit nichts das Pferd verdeckt */
+body.gs-k #vStall .pvw{position:relative}
+body.gs-k #vStall .pvw .gs-deco{z-index:0}
+body.gs-k #vStall #pv{position:relative;z-index:1}
+/* Die fest eingebaute Scheunen-Deko (Heu, Blumen) ist weg, jetzt kommt alles aus „Deko“ */
+.gs-ksi{background-position:center bottom!important}
+/* „Dein Tier anpassen“: jede Kategorie klappt auf, gesperrte Teile grau mit Schloss */
+.gs-ksdd{display:grid;gap:8px}
+.gs-ksdd .gs-kchev{transition:transform .2s}
+.gs-ksdd.open .gs-kchev{transform:rotate(180deg)}
+.gs-ksdd.open>.gs-ksslot{background:rgba(245,184,61,.16);box-shadow:inset 0 0 0 1px rgba(245,184,61,.5)}
+.gs-ksopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;max-height:300px;overflow:auto;padding:2px}
+.gs-ksopt{position:relative;display:grid;justify-items:center;gap:4px;padding:8px 4px 6px;border-radius:12px;border:2px solid var(--c,rgba(255,255,255,.18));background:rgba(255,255,255,.06);color:#FFF8EC;cursor:pointer;min-height:92px}
+.gs-ksopt b{font:600 .62rem/1.15 Inter,system-ui,sans-serif;text-align:center;word-break:break-word}
+.gs-ksopt.on{background:rgba(245,184,61,.22);box-shadow:0 0 0 2px #F5B83D}
+.gs-ksopt .gs-kart,.gs-ksopt .gs-kart .tile{width:52px!important;height:52px!important}
+.gs-ksopt .gs-kart .tile svg,.gs-ksopt .gs-kart .tile canvas{max-width:52px;max-height:52px}
+.gs-ksopt .gs-knone{display:grid;place-items:center;font:700 1.4rem Fredoka,system-ui,sans-serif;color:#C9D3DA}
+.gs-ksw{display:block;width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.3);margin:4px 0}
+.gs-ksopt.lk{cursor:default;border-color:rgba(255,255,255,.12);background:rgba(0,0,0,.18)}
+.gs-ksopt.lk .gs-kart,.gs-ksopt.lk .gs-ksw{filter:grayscale(1) brightness(.7);opacity:.6}
+.gs-ksopt.lk b{color:#9AA6B0}
+.gs-klock{position:absolute;left:5px;top:5px;width:18px;height:18px}
+.gs-ksopt.gs-kno{animation:gsKno .4s}
+@keyframes gsKno{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+body.gs-k #hvM{display:none!important}

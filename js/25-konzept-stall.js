@@ -5,6 +5,8 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 var vS=$('vStall');if(!vS)return;
 /* Im Stall das gezeichnete Pferd zeigen, damit es in der Scheune steht (3D-Stall hat einen eigenen Raum) */
 HV.hvS=1;
+/* Auch im Hauptmenü das gezeichnete Pferd, damit es aussieht wie auf der Rennbahn (Basti-Wunsch 18.12.) */
+HV.hvM=1;
 
 /* Scheune im Hintergrund */
 var barn=document.createElement('div');barn.id='gs-kbarn';barn.setAttribute('aria-hidden','true');
@@ -44,7 +46,7 @@ function leftHtml(){
   ['Gebäude','Deko','Begleiter'].forEach(function(t){h+='<button type="button" data-tab="'+t+'" class="'+(t===tab?'on':'')+'">'+t+'</button>';});
   h+='</div>';
   if(tab==='Gebäude'){
-    h+='<div class="gs-ksg"><button type="button" data-k="" class="gs-ksi'+(!S.eq.room?' on':'')+'" style="background:linear-gradient(160deg,#A8703E,#5A3520)"><span>Holzscheune</span></button>';
+    h+='<div class="gs-ksg"><button type="button" data-k="" class="gs-ksi'+(!S.eq.room?' on':'')+'" style="background:'+(window.GS_ROOMBG?GS_ROOMBG(-1):'linear-gradient(160deg,#A8703E,#5A3520)').replace(/"/g,"'")+'"><span>Holzscheune</span></button>';
     all('room').forEach(function(k){var n=info(k);if(n.stub)return;var has=S.inv.indexOf(k)>=0;
       h+='<button type="button" data-k="'+k+'" class="gs-ksi'+(S.eq.room===k?' on':'')+(has?'':' lk')+'" style="background:'+RM[n.i].replace(/"/g,"'")+'"><span>'+esc(n.name)+'</span>'+(has?'':'<em>Gesperrt</em>')+'</button>';});
     h+='</div><small class="gs-kshint">Gesperrte Ställe gibt es im Shop oder in Lootboxen.</small>';
@@ -55,19 +57,26 @@ function leftHtml(){
   }else h+='<div class="gs-ksdeco"></div>';
   return h;
 }
-var SLOTS=[['mane','Mähne'],['tail','Schweif'],['hoof','Hufe'],['pad','Satteldecke'],['saddle','Sattel'],['trail','Laufspur']];
+var SLOTS=[['coat','Fell'],['hat','Hut'],['mane','Mähne'],['tail','Schweif'],['hoof','Hufe'],['pad','Satteldecke'],['saddle','Sattel'],['trail','Laufspur']];
+var openSlot=null;
+var LOCK='<svg class="gs-klock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#1B2B38" stroke="#C9D3DA" stroke-width="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="#C9D3DA" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.4" fill="#C9D3DA"/></svg>';
+var CHEV='<svg class="gs-kchev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#F5B83D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function itemArt(k){var n=info(k);if(n.slot==='coat')return '<i class="gs-ksw" style="background:'+(CO[n.i]?CO[n.i][1]:'#8a5a36')+'"></i>';
+  return '<span class="gs-kart">'+tileHtml(k)+'</span>';}
 function rightHtml(){
-  var h='<b class="gs-ksh">Dein Tier anpassen</b><label class="gs-ksname"><span>Name</span></label><div class="gs-ksf"><span>Fell</span><div class="gs-kcoats">';
-  var cs=owned('coat');h+='<button type="button" data-coat="" aria-label="Standardfell" class="'+(!S.eq.coat?'on':'')+'" style="background:'+CO[0][1]+'"></button>';
-  cs.forEach(function(k){var n=info(k);h+='<button type="button" data-coat="'+k+'" aria-label="'+esc(n.name)+'" class="'+(S.eq.coat===k?'on':'')+'" style="background:'+(CO[n.i]?CO[n.i][1]:'#8a5a36')+'"></button>';});
-  h+='</div></div><div class="gs-ksf"><span>Hut</span><div class="gs-khats"><button type="button" data-hat="" class="'+(!S.eq.hat?'on':'')+'">Ohne</button>';
-  owned('hat').slice(0,12).forEach(function(k){var n=info(k);h+='<button type="button" data-hat="'+k+'" class="'+(S.eq.hat===k?'on':'')+'">'+esc(n.name)+'</button>';});
-  h+='</div></div>';
-  SLOTS.forEach(function(s){var k=S.eq[s[0]],n=k?info(k):null;
-    h+='<button type="button" class="gs-ksslot" data-slot="'+s[0]+'"><span><small>'+s[1]+'</small><b style="color:'+(n?R[n.r].c:'#C9D3DA')+'">'+(n?esc(n.name):'Nichts angelegt')+'</b></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#F5B83D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';});
+  var h='<b class="gs-ksh">Dein Tier anpassen</b><label class="gs-ksname"><span>Name</span></label>';
+  SLOTS.forEach(function(s){if(!SL[s[0]])return;var k=S.eq[s[0]],n=k?info(k):null,op=openSlot===s[0];
+    h+='<div class="gs-ksdd'+(op?' open':'')+'"><button type="button" class="gs-ksslot" data-open="'+s[0]+'" aria-expanded="'+op+'"><span><small>'+s[1]+'</small><b style="color:'+(n?R[n.r].c:'#C9D3DA')+'">'+(n?esc(n.name):(s[0]==='coat'?'Standardfell':'Nichts angelegt'))+'</b></span>'+CHEV+'</button>';
+    if(op){h+='<div class="gs-ksopts"><button type="button" class="gs-ksopt'+(!k?' on':'')+'" data-pick="" data-ps="'+s[0]+'">'+(s[0]==='coat'?'<i class="gs-ksw" style="background:'+CO[0][1]+'"></i>':'<span class="gs-kart gs-knone">–</span>')+'<b>'+(s[0]==='coat'?'Standard':'Ohne')+'</b></button>';
+      all(s[0]).forEach(function(kk){var m=info(kk);if(m.stub)return;var has=S.inv.indexOf(kk)>=0;
+        h+='<button type="button" class="gs-ksopt'+(has?'':' lk')+(k===kk?' on':'')+'" data-pick="'+kk+'" data-ps="'+s[0]+'" style="--c:'+R[m.r].c+'"'+(has?'':' aria-disabled="true"')+'>'+itemArt(kk)+(has?'':LOCK)+'<b>'+esc(m.name)+'</b></button>';});
+      h+='</div>';}
+    h+='</div>';});
   return h;
 }
 function render(){
+  /* Name: beim Tippen nicht neu zeichnen, sonst verliert das Feld den Fokus */
+  var pnf=$('pname');if(pnf&&document.activeElement===pnf&&Rp.contains(pnf))return;
   var pn=$('pname'),nb0=q('.namebox',stall);if(pn&&nb0&&pn.parentNode!==nb0)nb0.appendChild(pn);
   var d0=$('gs-decop');if(d0&&d0.parentNode!==stall)stall.appendChild(d0);
   L.innerHTML=leftHtml();Rp.innerHTML=rightHtml();
@@ -86,7 +95,9 @@ stall.addEventListener('click',function(e){
   if((b=e.target.closest('[data-p]'))){equip(b.dataset.p||null,'pet');return;}
   if((b=e.target.closest('[data-coat]'))){equip(b.dataset.coat||null,'coat');return;}
   if((b=e.target.closest('[data-hat]'))){equip(b.dataset.hat||null,'hat');return;}
-  if((b=e.target.closest('[data-slot]'))){if(window.GS_KINV)GS_KINV(b.dataset.slot);else show('vInv');return;}
+  if((b=e.target.closest('[data-open]'))){openSlot=openSlot===b.dataset.open?null:b.dataset.open;render();var dd=q('.gs-ksdd.open',Rp);if(dd&&dd.scrollIntoView)dd.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
+  if((b=e.target.closest('[data-pick]'))){if(b.classList.contains('lk')){b.classList.add('gs-kno');setTimeout(function(){b.classList.remove('gs-kno');},500);return;}
+    var ps=b.dataset.ps,pk=b.dataset.pick;openSlot=null;if(running)return;if(!pk)delete S.eq[ps];else S.eq[ps]=pk;save();paint();return;}
   if((b=e.target.closest('.gs-kviews [data-v]'))){view=b.dataset.v;S.gx.sview=view;save();render();return;}
 });
 var _paint=paint;paint=function(){_paint.apply(this,arguments);try{if(cur==='vStall')render();}catch(e){if(window.console)console.warn('Konzept-Stall',e);}};

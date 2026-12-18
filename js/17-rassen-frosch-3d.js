@@ -176,7 +176,7 @@ function stall3d(T3,sc){
   var built={},key='',baseN=anim.length;
   function sync(){var on=(X.deco&&X.deco.on)||{},k=JSON.stringify(on);if(k===key)return;key=k;anim.length=baseN;
     Object.keys(built).forEach(function(id){all.remove(built[id]);delete built[id];});
-    Object.keys(O).forEach(function(id){if(on[id]){try{built[id]=O[id]();all.add(built[id]);}catch(e){}}});}
+    Object.keys(O).forEach(function(id){if(on[id]&&(!window.GS_DECO_SHOW||GS_DECO_SHOW.indexOf(id)>=0)){try{built[id]=O[id]();all.add(built[id]);}catch(e){}}});}
   var clk=new T3.Clock(),t=0;
   (function loop(){requestAnimationFrame(loop);if(cur!=='vStall')return;t+=Math.min(clk.getDelta(),.05);sync();anim.forEach(function(f){try{f(t);}catch(e){}});})();
 }
